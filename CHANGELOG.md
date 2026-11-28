@@ -2,6 +2,9 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Dieselbe Liste steht in der App auf der Startseite unter «Was ist neu?».
 
+## Alpha 0.4
+- Geändert: Keine Emojis mehr in Knöpfen, Meldungen und im Hilfe-Modus – überall schlichte Symbole oder Text.
+
 ## Alpha 0.3
 - Neu: «Foto anpassen»: Nach dem Einfügen eines Fotos sieht man das ganze Foto. Der Teil ausserhalb des Bildfensters erscheint blass – so sieht man genau, was im Comic sichtbar ist.
 - Neu: Foto mit der Maus verschieben, an den Ecken grösser oder kleiner ziehen (oder Mausrad). Die Ansicht zoomt automatisch so, dass immer das ganze Foto zu sehen ist.

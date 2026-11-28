@@ -1,7 +1,7 @@
 # ALComic
 
 Eine Comic-App für Schulkinder – als Ersatz für «Comic Life». Entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
-Aktuelle Version: **Alpha 0.3** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
+Aktuelle Version: **Alpha 0.4** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
 ## Benutzen
 1. [`dist/ALComic.html`](dist/ALComic.html) herunterladen.
