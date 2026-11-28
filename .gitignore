@@ -1,0 +1,4 @@
+# Testbilder und Testdateien
+tests/*.png
+tests/*.alcomic
+__pycache__/
