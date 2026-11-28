@@ -1,7 +1,7 @@
 """Funktionstest für ALComic (headless Chrome, Playwright).
 Aufruf: python3 tests/smoke.py [pfad/zur/app.html]
 Prüft: Start, neuer Comic, Seiten/Fotos/Filter, Drehbuch, Sprechblasen, eigenes Geräusch-Wort,
-Zeichnen, Formen auswählen und verschieben, Bereich auswählen, Rückgängig, Export, Hilfe-Modus, Speichern/Öffnen.
+Foto anpassen (Ausschnitt), Zeichnen, Formen auswählen und verschieben, Bereich auswählen, Rückgängig, Export, Hilfe-Modus, Speichern/Öffnen.
 """
 import asyncio, sys, pathlib, tempfile
 from playwright.async_api import async_playwright
@@ -43,8 +43,23 @@ async def main():
         # Seiten: Foto + Filter + Muster + Teilen
         await pg.mouse.click(*P(100, 120))
         async with pg.expect_file_chooser() as fc: await pg.click('[data-act=pnPhoto]')
-        await (await fc.value).set_files(str(TMP / 'photo.jpg')); await pg.wait_for_timeout(600)
+        await (await fc.value).set_files(str(TMP / 'photo.jpg')); await pg.wait_for_timeout(900)
+        check('Foto anpassen startet', await pg.evaluate('cropIdx') == 0)
+        check('Blasser Teil ausserhalb', await pg.locator('#crop image[mask]').count() == 1)
+        hd = await pg.locator('#crop .hd').nth(2).bounding_box()
+        await pg.mouse.move(hd['x'] + 5, hd['y'] + 5); await pg.mouse.down()
+        await pg.mouse.move(hd['x'] + 420, hd['y'] + 300, steps=10); await pg.mouse.up(); await pg.wait_for_timeout(300)
+        z = await pg.evaluate('zoom')
+        check('Ansicht zoomt heraus, ganzes Foto sichtbar', z < 1, f'zoom {z:.2f}')
+        cb = await pg.locator('#crop .cbox').bounding_box()
+        check('Ganzes Foto im Fenster der App', cb['x'] >= 0 and cb['y'] >= 0 and cb['x'] + cb['width'] <= 1366 and cb['y'] + cb['height'] <= 768)
+        oy0 = await pg.evaluate('page().panels[0].img.oy')
+        await pg.mouse.move(cb['x'] + cb['width'] / 2, cb['y'] + cb['height'] / 2); await pg.mouse.down()
+        await pg.mouse.move(cb['x'] + cb['width'] / 2, cb['y'] + cb['height'] / 2 + 50, steps=8); await pg.mouse.up()
+        check('Foto verschieben', await pg.evaluate('page().panels[0].img.oy') > oy0 + 20)
         await pg.click('[data-act=pnFilter][data-arg=comic]'); await pg.wait_for_timeout(600)
+        await pg.click('[data-act=cropDone]'); await pg.wait_for_timeout(200)
+        check('Fertig: zurück zur normalen Ansicht', await pg.evaluate('cropIdx') == -1 and await pg.evaluate('zoom') == 1)
         await pg.click('[data-act=pnPat][data-arg=lines]')
         check('Foto im Bildfenster', await pg.evaluate('!!page().panels[0].img'))
         await pg.mouse.click(*P(box['width'] - 100, 120))

@@ -2,6 +2,12 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Dieselbe Liste steht in der App auf der Startseite unter «Was ist neu?».
 
+## Alpha 0.3
+- Neu: «Foto anpassen»: Nach dem Einfügen eines Fotos sieht man das ganze Foto. Der Teil ausserhalb des Bildfensters erscheint blass – so sieht man genau, was im Comic sichtbar ist.
+- Neu: Foto mit der Maus verschieben, an den Ecken grösser oder kleiner ziehen (oder Mausrad). Die Ansicht zoomt automatisch so, dass immer das ganze Foto zu sehen ist.
+- Neu: Kanten des Fotos rasten am Fensterrand und in der Mitte ein (abschaltbar). Knöpfe «Fenster füllen» und «Ganzes Foto im Fenster».
+- Neu: Doppelklick auf ein Bildfenster fügt ein Foto ein oder öffnet «Foto anpassen». Später wieder über «Ausschnitt wählen».
+
 ## Alpha 0.2
 - Neu: Name «ALComic» und ein ruhigeres, schlichtes Design im Stil der anderen AL-Apps, mit Logo (Schulhaus in der Sprechblase).
 - Neu: Hilfe-Modus: Knopf «? Hilfe» unten rechts. Beim Darüberfahren erklärt eine Box, was jeder Knopf, jedes Werkzeug und jeder Bereich macht. Klicken ändert nichts, Esc beendet.

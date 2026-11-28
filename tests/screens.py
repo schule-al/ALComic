@@ -44,6 +44,12 @@ async def main():
             await pg.mouse.click(*P(100, 100)); await pg.click('[data-act=pnPat][data-arg=speed]')
             await pg.mouse.click(*P(box['width'] - 100, 100)); await pg.click('[data-act=pnPat][data-arg=halftone]'); await pg.click('[data-act=pnFill][data-arg="#cfe0ff"]' if False else '[data-act=pnFill] >> nth=5')
             await pg.screenshot(path=str(out / 'seiten.png'))
+            await pg.evaluate("""async()=>{const c=document.createElement('canvas');c.width=900;c.height=600;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,600);g.addColorStop(0,'#8ec5ff');g.addColorStop(.7,'#d8ecff');g.addColorStop(.7,'#7cc47a');g.addColorStop(1,'#4f9e4d');x.fillStyle=g;x.fillRect(0,0,900,600);
+              x.fillStyle='#ffd23f';x.beginPath();x.arc(650,170,80,0,7);x.fill();x.fillStyle='#c0392b';x.fillRect(250,250,220,170);x.fillStyle='#7a2a1f';x.beginPath();x.moveTo(230,255);x.lineTo(360,150);x.lineTo(490,255);x.fill();
+              const pn=page().panels[3];pn.img={src:c.toDataURL('image/jpeg',.9),iw:900,ih:600,zoom:1.5,ox:-40,oy:20,f:'none'};await asset(pn.img.src).p;renderUnder();enterCrop(3);}""")
+            await pg.wait_for_timeout(500)
+            await pg.screenshot(path=str(out / 'foto.png'))
+            await pg.click('[data-act=cropDone]')
             await pg.click('[data-act=tab][data-arg=text]')
             await pg.evaluate("""()=>{const pg=page(),b=bbox(pg.panels[0].pts),c=bbox(pg.panels[1].pts);
               pg.elements.push(newElement('caption',b.x+125,b.y+40,{text:'Montagmorgen in der 6b …'}));
