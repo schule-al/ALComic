@@ -1,7 +1,7 @@
 # ALComic
 
 Eine Comic-App für Schulkinder – als Ersatz für «Comic Life». Entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
-Aktuelle Version: **Alpha 0.4** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
+Aktuelle Version: **Alpha 0.5** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
 ## Benutzen
 1. [`dist/ALComic.html`](dist/ALComic.html) herunterladen.
@@ -26,6 +26,7 @@ Comics werden automatisch im Browser gespeichert. Am Ende der Lektion als Datei 
 - **Zeichnen:** Ebenen Skizze / Linien / Farbe, Bleistift, Filzstift, Tusche, Pinsel, Spray, Radierer, Farbeimer, «Im Bildfenster bleiben». Linie, Rechteck, Kreis und Pfeil bleiben bearbeitbare Objekte.
 - **Auswählen:** Objekte anklicken und verschieben, vergrössern, drehen, ändern. Rahmen um Gezeichnetes ziehen, um es zu verschieben oder zu skalieren.
 - **Fertig:** Lesemodus, Drucken, PNG-Export, Ausmal-Vorlagen (ohne Farbe, leere Blasen, leere Seite).
+- **Rechtsklick-Menü** überall auf der Seite (Löschen, Kopieren, Einfügen, Foto entfernen …), Entf/Rücktaste zum Löschen
 - **Hilfe-Modus** wie in den anderen AL-Apps, Rückgängig/Wiederholen, automatisches Speichern.
 
 ## Zwei Varianten, ein Programm
@@ -40,6 +41,7 @@ Der gemeinsame Code liegt in `src/app.html`. Die Varianten unterscheiden sich nu
 ```
 python3 build.py          # baut dist/<Variante>.html, prüft gleichen Code; Version aus CHANGELOG.md
 python3 tests/smoke.py    # Funktionstest (headless Chrome, Playwright)
+python3 tests/menu.py     # Rechtsklick-Menüs, Kopieren/Einfügen, Entf/Rücktaste
 python3 tests/screens.py  # Bildschirmgrössen; mit --bilder neue Bildschirmfotos für docs/bilder
 ```
 Mehr: [docs/code-aufbau.md](docs/code-aufbau.md) · Stand und offene Punkte: [docs/versionen.md](docs/versionen.md) · Veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md)

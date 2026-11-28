@@ -98,6 +98,17 @@ aside.pages{border-right:1px solid var(--line);background:var(--panel);overflow-
 #crop .cbox{position:absolute;pointer-events:auto;cursor:move;touch-action:none}
 #crop .clabel{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font:500 calc(var(--u)*13) Fredoka,sans-serif;padding:calc(var(--u)*4) calc(var(--u)*9);border-radius:calc(var(--u)*8);white-space:nowrap;pointer-events:none}
 .cropbar{display:flex;gap:6px;flex-wrap:wrap}
+#ctx{position:fixed;z-index:120;min-width:240px;max-width:300px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(35,28,51,.22);padding:5px;font-size:14.5px}
+#ctx button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:8px;padding:7px 10px;text-align:left;color:var(--ink)}
+#ctx button:hover:not(:disabled){background:var(--blue-l)}
+#ctx button.danger{color:var(--red)}
+#ctx button.danger:hover{background:var(--red-l)}
+#ctx button:disabled{opacity:.4;cursor:default}
+#ctx span{flex:1}
+#ctx kbd{font:12px Fredoka,sans-serif;color:var(--soft)}
+#ctx hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+#ctx .ct{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--soft);padding:6px 10px 3px}
+body.easy #ctx{font-size:16px}body.easy #ctx button{padding:9px 12px}
 #brushCur{position:fixed;pointer-events:none;border:1.5px solid rgba(35,28,51,.8);box-shadow:0 0 0 1px #fff;border-radius:50%;transform:translate(-50%,-50%);display:none;z-index:9}
 
 /* ---------- Elemente auf der Seite ---------- */
@@ -312,7 +323,7 @@ body.helpmode :is(#helpBtn,[data-act=tab],[data-act=goPage],[data-act=closeModal
 <div id="printArea"></div>
 <input type="file" id="filePick" hidden>
 <button id="helpBtn" aria-pressed="false" title="Hilfe-Modus ein/aus"><span class="qm">?</span><span class="hl">Hilfe</span></button>
-<div id="helpBar" class="hidden" role="status">Hilfe-Modus: Zeige mit der Maus auf einen Knopf, ein Werkzeug oder die Seite. Klicken ändert nichts. <b>Esc</b> beendet.</div>
+<div id="helpBar" class="hidden" role="status">Hilfe-Modus: Zeige mit der Maus auf einen Knopf, ein Werkzeug oder die Seite. Klicken ändert nichts. Tipp: Ausserhalb des Hilfe-Modus zeigt ein <b>Rechtsklick</b> auf der Seite alle Möglichkeiten. <b>Esc</b> beendet.</div>
 <div id="helpTip" class="hidden" role="tooltip"></div>
 <div id="helpBox" class="hidden"></div>
 
@@ -937,6 +948,9 @@ const IC={
   eraser:'<path d="M3 16l9-9 6 6-6 6H7z"/><path d="M8 20h13M9 10l6 6"/>',
   fill:'<path d="M4 11l7-7 8 8-7 7z"/><path d="M7.5 7.5L4 4"/><path d="M20 15.5s2 2.4 2 3.8a2 2 0 01-4 0c0-1.4 2-3.8 2-3.8z"/>',
   check:'<path d="M5 12l5 5 9-10"/>',
+  cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',
+  paste:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   select:'<path d="M5 3l13 7.5-5.6 1.6L10 18z"/><path d="M13 12.5l5 5.5"/>',
   line:'<path d="M5 19L19 5"/>',rect:'<rect x="4" y="6" width="16" height="12" rx="1"/>',ellipse:'<ellipse cx="12" cy="12" rx="9" ry="6.5"/>',arrow:'<path d="M5 19L19 5M11 5h8v8"/>',
 };
@@ -967,7 +981,7 @@ function panelSeiten(){const pg=page(),easy=comic.mode==='easy',pn=pg.panels[sel
     `<div class="cropbar"><button class="btn sm" data-act="cropFit" data-arg="cover">${icon('fit',16)}Fenster füllen</button><button class="btn sm" data-act="cropFit" data-arg="contain">${icon('photo',16)}Ganzes Foto im Fenster</button></div>
     <label class="chk"><input type="checkbox" data-cropsnap ${cropSnap?'checked':''}> An Fensterrand einrasten</label>
     <div class="lbl">Filter</div><div class="grid4">${FILTERS.filter(f=>!easy||['none','comic','pop','bw','halftone'].includes(f.id)).map(f=>`<button class="tbtn txt${(ci.f||'none')===f.id?' on':''}" data-act="pnFilter" data-arg="${f.id}">${f.n}</button>`).join('')}</div>
-    <button class="btn pri big full" data-act="cropDone" style="margin-top:12px">${icon('check',18)}Fertig</button><p class="hint">Auch mit Enter oder Esc – oder neben das Foto klicken.</p></div>`;}
+    <button class="btn sm danger full" data-act="pnImgDel">${icon('trash',16)}Foto entfernen</button><button class="btn pri big full" data-act="cropDone" style="margin-top:12px">${icon('check',18)}Fertig</button><p class="hint">Auch mit Enter oder Esc – oder neben das Foto klicken.</p></div>`;}
   h+=`<div class="sec${pn?' sel':''}"><h3>${pn?'Bild '+(selPanel+1):'Bildfenster'}</h3>`;
   if(!pn)h+=`<p class="hint" style="margin:0">Klicke auf ein Bildfenster der Seite, um es zu bearbeiten.</p>`;
   else{h+=`<div class="lbl" style="margin-top:0">Hintergrundfarbe</div>${sw('pnFill',pn.fill,PANEL_COLORS)}`;
@@ -981,7 +995,7 @@ function panelSeiten(){const pg=page(),easy=comic.mode==='easy',pn=pg.panels[sel
   if(!easy)h+=rng_('Rand','data-pg="margin"',pg.margin,0,80)+rng_('Abstand','data-pg="gutter"',pg.gutter,0,50)+rng_('Rahmen','data-pg="borderW"',pg.borderW,0,10,.5)+`<div class="lbl">Rahmenfarbe</div>${sw('pgBorder',pg.borderColor,['#1d1a2f','#ffffff','#e2373f','#2f6fdf','#7c4ddb','#9a96a8'])}`;
   else h+=`<div class="lbl">Rahmen</div><div class="btnrow" style="margin-top:0">${[[0,'Ohne'],[2,'Dünn'],[3,'Normal'],[6,'Dick']].map(([v,n])=>`<button class="btn sm${pg.borderW===v?' on':''}" data-act="pgBorderW" data-arg="${v}">${n}</button>`).join('')}</div>`;
   return h+'</div>';}
-function panelText(){const easy=comic.mode==='easy',el=selEl();let h=tip(easy?'Tippe auf eine <b>Sprechblase</b>, um sie einzufügen. Tippe die Blase nochmals an, um zu <b>schreiben</b>. Den <b>gelben Punkt</b> ziehst du zur Figur, die spricht.':'Blasen anklicken oder <b>auf die Seite ziehen</b>. Nochmals klicken = schreiben. Gelber Punkt = Zeiger, grüner Punkt = drehen.');
+function panelText(){const easy=comic.mode==='easy',el=selEl();let h=tip(easy?'Tippe auf eine <b>Sprechblase</b>, um sie einzufügen. Tippe die Blase nochmals an, um zu <b>schreiben</b>. Den <b>gelben Punkt</b> ziehst du zur Figur, die spricht.':'Blasen anklicken oder <b>auf die Seite ziehen</b>. Nochmals klicken = schreiben. Gelber Punkt = Zeiger, grüner Punkt = drehen. <b>Rechtsklick</b> = Menü (Kopieren, Löschen …).');
   if(el)h+=elProps(el);
   const bl=easy?EASY_BALLOONS:BALLOONS;
   h+=`<div class="sec"><h3>Sprechblasen</h3><div class="grid4">${bl.map(t=>`<button class="tbtn" data-act="newEl" data-arg="${t}" draggable="true" data-drag="${t}|">${balloonIcon(t)}<span>${EL_TYPES[t].label}</span></button>`).join('')}</div></div>`;
@@ -1175,7 +1189,11 @@ document.addEventListener('keydown',e=>{if(!comic||!$('#modal').classList.contai
   if(cropIdx>=0&&(e.key==='Escape'||e.key==='Enter')){e.preventDefault();exitCrop();return;}
   if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return;}
   if(float&&canSel()){if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();dropFloat();return;}if(e.key==='Escape'){commitFloat();return;}if(e.key.startsWith('Arrow')){e.preventDefault();const s=e.shiftKey?10:1;if(e.key==='ArrowLeft')float.x-=s;if(e.key==='ArrowRight')float.x+=s;if(e.key==='ArrowUp')float.y-=s;if(e.key==='ArrowDown')float.y+=s;renderFloat();return;}}
+  if(mod&&e.key.toLowerCase()==='v'&&clipEl&&(canSel()||tab==='seiten')){e.preventDefault();pasteEl();return;}
+  if(tab==='seiten'&&selPanel>=0&&(e.key==='Delete'||e.key==='Backspace')){const pn=page().panels[selPanel];if(pn&&pn.img){e.preventDefault();ACT.pnImgDel();toast('Foto entfernt – mit «Rückgängig» holst du es zurück');}return;}
   const el=selEl();if(!el||!canSel())return;
+  if(mod&&e.key.toLowerCase()==='c'){e.preventDefault();copyEl(el);return;}
+  if(mod&&e.key.toLowerCase()==='x'){e.preventDefault();copyEl(el);delEl(el.id);return;}
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delEl(el.id);}
   else if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();ACT.elDup();}
   else if(e.key==='Enter'){e.preventDefault();startEditing(el);}
@@ -1184,6 +1202,61 @@ document.addEventListener('keydown',e=>{if(!comic||!$('#modal').classList.contai
 window.addEventListener('resize',()=>{if(comic)setScale();});
 window.addEventListener('beforeunload',()=>{if(comic){commitFloat();flushLayers();save();}});
 
+
+// ---------- Rechtsklick-Menü ----------
+let clipEl=null;
+function elementAt(p){const els=page().elements;for(let i=els.length-1;i>=0;i--){const el=els[i],l=toLocal(el,p);if(Math.abs(l[0])<=el.w/2+4&&Math.abs(l[1])<=el.h/2+4)return el;}return null;}
+function copyEl(el){clipEl=deepClone(el);toast('Kopiert – mit Rechtsklick oder Strg+V einfügen');}
+function pasteEl(p){if(!clipEl)return;const c=deepClone(clipEl);c.id=uid();c.scriptId=null;
+  if(p){c.x=p[0]-c.w/2;c.y=p[1]-c.h/2;}else{c.x+=24;c.y+=24;clipEl.x+=24;clipEl.y+=24;}
+  pushState();page().elements.push(c);if(canSel())selId=c.id;renderEls();renderPanel();touch();}
+function elToFront(el,front){pushState();const a=page().elements;a.splice(a.indexOf(el),1);front?a.push(el):a.unshift(el);renderEls();touch();}
+function showElProps(el){if(isDraw())ACT.tool('select');else if(!isText())setTab('text');selId=el.id;renderEls();renderPanel();}
+function ctxMenu(x,y,items){closeCtx();const m=document.createElement('div');m.id='ctx';m.setAttribute('role','menu');
+  m.innerHTML=items.map((it,i)=>it==='-'?'<hr>':it.title?`<div class="ct">${esc(it.title)}</div>`:`<button data-ci="${i}"${it.dis?' disabled':''}${it.danger?' class="danger"':''} role="menuitem">${icon(it.ic||'',17)}<span>${esc(it.t)}</span>${it.k?`<kbd>${it.k}</kbd>`:''}</button>`).join('');
+  document.body.append(m);const r=m.getBoundingClientRect();m.style.left=Math.min(x,innerWidth-r.width-8)+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-r.height-8))+'px';
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b||b.disabled)return;const it=items[+b.dataset.ci];closeCtx();it.f();});}
+function closeCtx(){const m=$('#ctx');if(m)m.remove();}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#ctx'))closeCtx();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ctx')){e.preventDefault();e.stopImmediatePropagation();closeCtx();}},true);
+window.addEventListener('blur',closeCtx);
+$('#stage').addEventListener('contextmenu',e=>{if(!comic)return;e.preventDefault();if(stroke)return;stopEditing();
+  const p=pagePt(e),inPage=p[0]>=0&&p[1]>=0&&p[0]<=W&&p[1]<=H,pro=comic.mode==='pro',items=[];
+  if(float&&p[0]>=float.x&&p[0]<=float.x+float.w&&p[1]>=float.y&&p[1]<=float.y+float.h){
+    items.push({title:'Ausgewählter Bereich'},{t:'Absetzen',ic:'check',k:'Esc',f:commitFloat},{t:'Bereich löschen',ic:'trash',k:'Entf',danger:1,f:dropFloat});}
+  else if(cropIdx>=0){const pn=page().panels[cropIdx];
+    items.push({title:'Foto anpassen'},{t:'Fenster füllen',ic:'fit',f:()=>ACT.cropFit('cover')},{t:'Ganzes Foto im Fenster',ic:'photo',f:()=>ACT.cropFit('contain')},
+      {t:'Anderes Foto …',ic:'photo',f:()=>{const i=cropIdx;pickFile('image/*',f=>setPanelPhoto(i,f));}},'-',
+      {t:'Foto entfernen',ic:'trash',danger:1,f:()=>ACT.pnImgDel()},'-',{t:'Fertig',ic:'check',k:'Enter',f:()=>exitCrop()});}
+  else{const el=inPage&&elementAt(p);
+    if(el){if(canSel()&&selId!==el.id){selId=el.id;renderEls();renderPanel();}const isB=BALLOONS.includes(el.type);
+      items.push({title:el.type==='shape'?TOOLS[el.kind].n:EL_TYPES[el.type].label});
+      if(isB)items.push({t:'Text schreiben',ic:'pencil',k:'Enter',f:()=>{if(!isText())setTab('text');selId=el.id;renderEls();renderPanel();startEditing(el);}});
+      if(el.type==='sfx'||el.type==='sticker')items.push({t:el.type==='sfx'?'Wort ändern':'Sticker ändern',ic:'pencil',f:()=>{showElProps(el);const ta=$('#panel textarea[data-prop="text"]');if(ta){ta.focus();ta.select();}}});
+      items.push({t:'Eigenschaften',ic:'brushes',f:()=>showElProps(el)},'-',
+        {t:'Ausschneiden',ic:'cut',k:'Strg+X',f:()=>{copyEl(el);delEl(el.id);}},{t:'Kopieren',ic:'copy',k:'Strg+C',f:()=>copyEl(el)},
+        {t:'Duplizieren',ic:'copy',k:'Strg+D',f:()=>{pushState();const c=deepClone(el);c.id=uid();c.scriptId=null;c.x+=24;c.y+=24;page().elements.push(c);if(canSel())selId=c.id;renderEls();renderPanel();touch();}},'-',
+        {t:'Nach vorne',ic:'front',f:()=>elToFront(el,1)},{t:'Nach hinten',ic:'back',f:()=>elToFront(el,0)});
+      if(el.rot)items.push({t:'Drehung zurücksetzen',ic:'undo',f:()=>{pushState();el.rot=0;updateEl(el);touch();}});
+      items.push('-',{t:'Löschen',ic:'trash',k:'Entf',danger:1,f:()=>delEl(el.id)});}
+    else{const idx=inPage?panelAt(p):-1,pn=page().panels[idx];
+      if(pn){if(tab==='seiten'&&selPanel!==idx){selPanel=idx;renderOver();renderPanel();}
+        items.push({title:'Bild '+(idx+1)});
+        if(pn.img)items.push({t:'Ausschnitt wählen',ic:'fit',f:()=>{if(tab!=='seiten')setTab('seiten');enterCrop(idx);}},{t:'Foto ersetzen …',ic:'photo',f:()=>pickFile('image/*',f=>setPanelPhoto(idx,f))},
+          {t:'Foto entfernen',ic:'trash',danger:1,f:()=>{pushState();pn.img=null;renderUnder();renderPanel();touch();toast('Foto entfernt – mit «Rückgängig» holst du es zurück');}});
+        else items.push({t:'Foto einfügen …',ic:'photo',f:()=>pickFile('image/*',f=>setPanelPhoto(idx,f))});
+        if(pn.pat&&pn.pat!=='none')items.push({t:'Muster entfernen',ic:'x',f:()=>{pushState();pn.pat='none';renderUnder();renderPanel();touch();}});
+        items.push({t:'Bildfenster bearbeiten',ic:'brushes',f:()=>{if(tab!=='seiten')setTab('seiten');selPanel=idx;renderOver();renderPanel();}});
+        if(pro)items.push({t:'Teilen ↔',ic:'splitv',f:()=>{selPanel=idx;ACT.pnSplit('v');}},{t:'Teilen ↕',ic:'splith',f:()=>{selPanel=idx;ACT.pnSplit('h');}},{t:'Bildfenster löschen',ic:'trash',danger:1,f:()=>{selPanel=idx;ACT.pnDel();}});
+        items.push('-');}
+      else items.push({title:'Seite '+(pi+1)});
+      if(inPage){if(clipEl)items.push({t:'Hier einfügen',ic:'paste',k:'Strg+V',f:()=>pasteEl(p)});
+        items.push({t:'Sprechblase hier',ic:'plus',f:()=>addNew('speech',null,p)},{t:'Erzähler-Kasten hier',ic:'plus',f:()=>addNew('caption',null,p)},{t:'Geräusch hier',ic:'plus',f:()=>addNew('sfx',0,p)},'-');}
+      items.push({t:'Neue Seite danach',ic:'plus',f:()=>ACT.addPage()},{t:'Seite kopieren',ic:'copy',f:()=>ACT.dupPage()});}}
+  ctxMenu(e.clientX,e.clientY,items);});
+$('#pageList').addEventListener('contextmenu',e=>{const pgEl=e.target.closest('.pg');if(!pgEl||!comic)return;e.preventDefault();const i=+pgEl.dataset.arg;if(i!==pi)goPage(i);
+  ctxMenu(e.clientX,e.clientY,[{title:'Seite '+(i+1)},{t:'Nach vorne',ic:'up',dis:i===0,f:()=>ACT.pageUp()},{t:'Nach hinten',ic:'down',dis:i>=comic.pages.length-1,f:()=>ACT.pageDown()},
+    {t:'Seite kopieren',ic:'copy',f:()=>ACT.dupPage()},{t:'Neue Seite danach',ic:'plus',f:()=>ACT.addPage()},'-',{t:'Seite löschen',ic:'trash',danger:1,dis:comic.pages.length<2,f:()=>ACT.delPage()}]);});
 // ---------- Start & Bibliothek ----------
 function closeModal(){$('#modal').classList.add('hidden');$('#modal').innerHTML='';}
 const logoSVG=id=>LOGO.replace(/\{ID\}/g,id);
@@ -1319,7 +1392,7 @@ const HELP=[
  ['.float','Ausgewählter Bereich','Ziehen = verschieben, Ecken = grösser oder kleiner. Daneben klicken setzt ihn ab.'],
  ['#page .el','Element','Ziehen = verschieben, nochmals anklicken = Text schreiben. Ecken = Grösse, grüner Punkt = drehen, gelber Punkt = Zeiger, rotes × = löschen.'],
 ];
-const PAGE_HELP={seiten:'Klickt ein Bildfenster an, um es zu bearbeiten. Fotos lassen sich mit der Maus verschieben.',drehbuch:'Die gelben Nummern zeigen, welches Bildfenster welche Nummer hat. Zeilen aus dem Drehbuch hierher ziehen.',skizze:'Hier zeichnet ihr locker vor.',text:'Sprechblasen anklicken, verschieben und beschriften.',zeichnen:'Hier zeichnet ihr die Linien.',ausmalen:'Hier malt ihr aus. Die Farbe liegt unter den Linien.',malen:'Hier malt ihr direkt in die Bilder.',fertig:'So sieht die Seite aus.'};
+const PAGE_HELP={seiten:'Klickt ein Bildfenster an, um es zu bearbeiten. Doppelklick fügt ein Foto ein. Rechtsklick zeigt alle Möglichkeiten, z.B. Foto entfernen.',drehbuch:'Die gelben Nummern zeigen, welches Bildfenster welche Nummer hat. Zeilen aus dem Drehbuch hierher ziehen.',skizze:'Hier zeichnet ihr locker vor.',text:'Sprechblasen anklicken, verschieben und beschriften.',zeichnen:'Hier zeichnet ihr die Linien.',ausmalen:'Hier malt ihr aus. Die Farbe liegt unter den Linien.',malen:'Hier malt ihr direkt in die Bilder.',fertig:'So sieht die Seite aus.'};
 const HELP_NAV='#helpBtn,[data-act=tab],[data-act=goPage],[data-act=closeModal],[data-act=rdPrev],[data-act=rdNext]';
 const HP={on:false,raf:0,last:null};
 const isNav=t=>{const a=t&&t.closest&&t.closest('[data-act],#helpBtn');return !!(a&&a.matches(HELP_NAV));};

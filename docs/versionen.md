@@ -1,6 +1,6 @@
 # ALComic: Versionen und Entwicklungsstand
 
-Stand: 28.11.2026 · aktuelle Version: **Alpha 0.4**
+Stand: 28.11.2026 · aktuelle Version: **Alpha 0.5**
 
 ## Herkunft
 Ersatz für die App «Comic Life» (plasq), die an der Schule nicht mehr verfügbar ist. Erste Version am 28.11.2026 als «Comic-Planer», gleichentags umbenannt in **ALComic** (Schreibweise: grosses A, grosses L, dann «Comic»).

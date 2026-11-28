@@ -25,6 +25,7 @@ Stand: Alpha 0.2 · Code in `src/app.html`, Marken in `brands/`, fertige Datei i
 | Elemente | `newElement`, Ziehen/Grösse/Drehen/Zeiger in `elDown`; Typen: Blasen, `sfx`, `sticker`, `image`, `shape` |
 | Zeichnen | `startDraw`/`addPt`/`endStroke`, Farbeimer `bucketFill`, Formen → `makeShape` |
 | Foto anpassen | `enterCrop`/`exitCrop`, Ebene `#crop` über der Seite (ganzes Foto blass mit Maske, Ecken, Einrasten), Ansicht zoomt mit `cropView` |
+| Rechtsklick-Menü | `ctxMenu` (Menü), Kontext über `elementAt`/`panelAt`, Kopieren/Einfügen `copyEl`/`pasteEl` |
 | Auswählen | `selDown`, `liftFloat`, `commitFloat` (Bereich aus der Ebene heben und wieder absetzen) |
 | Rückgängig | Zustands-Schnappschüsse der Seite + Bildausschnitte der Ebenen |
 | Export | `renderPageCanvas` zeichnet die ganze Seite neu (Druck, PNG, Vorschau, Lesemodus) |

@@ -2,6 +2,12 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Dieselbe Liste steht in der App auf der Startseite unter «Was ist neu?».
 
+## Alpha 0.5
+- Neu: Rechtsklick-Menü auf der Seite: Auf Bildfenstern (Foto einfügen, Ausschnitt wählen, Foto ersetzen, Foto entfernen, Muster entfernen, Teilen, Löschen), auf Blasen, Formen, Bildern und Stickern (Text schreiben, Eigenschaften, Ausschneiden, Kopieren, Duplizieren, nach vorne/hinten, Löschen), auf leeren Stellen (Hier einfügen, Sprechblase/Erzähler/Geräusch hier) und in der Seitenliste.
+- Neu: Kopieren, Ausschneiden und Einfügen von Blasen und Formen (auch Strg+C, Strg+X, Strg+V).
+- Neu: Fotos lassen sich mit Entf oder Rücktaste entfernen (Bildfenster auswählen oder in «Foto anpassen»), zusätzlich Knopf «Foto entfernen» beim Anpassen.
+- Geändert: Entf und Rücktaste löschen ausgewählte Blasen, Formen und Zeichnungs-Bereiche; alles mit «Rückgängig» wiederherstellbar.
+
 ## Alpha 0.4
 - Geändert: Keine Emojis mehr in Knöpfen, Meldungen und im Hilfe-Modus – überall schlichte Symbole oder Text.
 
