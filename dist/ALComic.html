@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comic-Planer</title>
+<title>ALComic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Bangers&family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Luckiest+Guy&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   ALComic – Design im Stil der AL-Apps (AL-Podcast-Studio, AL3Dprint)
+   Design im Stil der AL-Apps (AL-Podcast-Studio, AL3Dprint); Name und Logo kommen aus der Marke
    ruhig, hell, klare Knöpfe; bunt ist nur, was die Kinder gestalten
    ===================================================================== */
 :root{
@@ -282,9 +282,10 @@ body.helpmode :is(#helpBtn,[data-act=tab],[data-act=goPage],[data-act=closeModal
 </style>
 </head>
 <body class="easy">
+<!-- BRAND:START (wird von build.py ersetzt) --><script>window.BRAND={"id": "al", "name": "ALComic", "themes": ["standard"], "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\"><circle cx=\"125\" cy=\"125\" r=\"118\" fill=\"#1f4fa6\"/><path d=\"M125 44c-52 0-92 32-92 74 0 26 15 48 39 61l-14 36 40-27c9 2 18 4 27 4 52 0 92-33 92-74s-40-74-92-74z\" fill=\"#fff\" stroke=\"#111318\" stroke-width=\"9\" stroke-linejoin=\"round\"/><clipPath id=\"{ID}\"><path d=\"M125 53c-47 0-83 29-83 65s36 65 83 65 83-29 83-65-36-65-83-65z\"/><\/clipPath><g clip-path=\"url(#{ID})\"><svg x=\"72\" y=\"58\" width=\"112\" height=\"110\" viewBox=\"0 0 220 215\"> <g fill=\"#1f4fa6\"> <path d=\"M8 101H46V123H10Z\"/><path d=\"M210 103L160 161L170 167L211 120Z\"/> <path d=\"M98 166H152L162 180H78L90 172Z\"/><path d=\"M107 182a13 13 0 0 1 26 0Z\"/> <\/g> <g fill=\"none\" stroke=\"#111318\" stroke-width=\"3.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"> <path d=\"M75 20V31M75 31L57 77M75 31L90 75\"/><path d=\"M45 87Q46 77 75 76Q103 77 104 89\"/> <path d=\"M47 87V183M101 90V166\"/><path d=\"M90 75L131 28L208 97\"/><path d=\"M16 145H46\"/> <path d=\"M78 180V206M162 180V197\"/><path d=\"M107 206V182a13 13 0 0 1 26 0V206\"/> <\/g> <g fill=\"#111318\"> <rect x=\"52\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/><rect x=\"66\" y=\"84\" width=\"9\" height=\"12\" rx=\"1\"/><rect x=\"88\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/> <rect x=\"52\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/><rect x=\"66\" y=\"110\" width=\"9\" height=\"14\" rx=\"1\"/><rect x=\"88\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/> <rect x=\"52\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/><rect x=\"66\" y=\"142\" width=\"9\" height=\"15\" rx=\"1\"/><rect x=\"88\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/> <path d=\"M116 80v-6a3.5 3.5 0 0 1 7 0v6z\"/><path d=\"M137 80v-6a3.5 3.5 0 0 1 7 0v6z\"/> <path d=\"M103 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M125 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M148 104v-7a5 5 0 0 1 10 0v7z\"/> <rect x=\"103\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"103\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"62\" y=\"185\" width=\"10\" height=\"9\" rx=\"1\"/> <\/g> <path stroke=\"#fff\" stroke-width=\"1.2\" d=\"M108 118v13M130 118v13M153 118v13M108 148v13M130 148v13M153 148v13M70.5 84v12M70.5 110v14M70.5 142v15M103 124.5h10M125 124.5h10M148 124.5h10M103 154.5h10M125 154.5h10M148 154.5h10\"/> <\/svg><\/g><\/svg>"};</script><!-- BRAND:END -->
 <!-- VERSION:START --><script>window.APP={"version": "Alpha 0.2", "changes": [{"v": "Alpha 0.2", "items": ["Neu: Name «ALComic» und ein ruhigeres, schlichtes Design im Stil der anderen AL-Apps, mit Logo (Schulhaus in der Sprechblase).", "Neu: Hilfe-Modus: Knopf «? Hilfe» unten rechts. Beim Darüberfahren erklärt eine Box, was jeder Knopf, jedes Werkzeug und jeder Bereich macht. Klicken ändert nichts, Esc beendet.", "Neu: Werkzeug «Auswählen» beim Zeichnen und Malen: Formen, Pfeile und Blasen anklicken, verschieben, grösser oder kleiner machen, drehen, Farbe und Dicke ändern.", "Neu: Mit «Auswählen» einen Rahmen um Gezeichnetes ziehen: Der Bereich lässt sich verschieben, vergrössern, verkleinern oder mit Entf löschen.", "Neu: Linie, Rechteck, Kreis und Pfeil bleiben eigene Objekte und können jederzeit wieder bearbeitet werden.", "Neu: Eigenes Wort für Geräusche und Titel, z.B. «PENG!» oder «KRACH!», in allen Schrift-Stilen.", "Geändert: Comics werden als «.alcomic» gespeichert, mit Datum und Uhrzeit im Namen, z.B. «Hamster-Alarm_2026-11-28_14-30.alcomic». Ältere «.comic»-Dateien lassen sich weiterhin öffnen.", "Geändert: Schlichte Symbole statt Emojis bei Werkzeugen und Knöpfen."]}, {"v": "Alpha 0.1", "items": ["Erste Version (damals «Comic-Planer»): 20 Seitenaufteilungen, 7 Sprechblasen-Arten, Drehbuch mit Story-Plan, Skizze/Linien/Farbe als Ebenen, Fotos mit Comic-Filtern, Hintergrund-Muster, Geräusche, Sticker, Einfach- und Profi-Modus, Drucken, Ausmal-Vorlagen, PNG-Export und automatisches Speichern im Browser."]}]};</script><!-- VERSION:END -->
 <header class="top">
-  <button class="brand" data-act="library" title="Meine Comics"><span id="topLogo"></span><b>ALComic</b></button>
+  <button class="brand" data-act="library" title="Meine Comics"><span id="topLogo"></span><b data-brand-name></b></button>
   <input id="title" class="title-in" placeholder="Titel des Comics" maxlength="80">
   <div class="seg" id="modeSeg"><button data-act="mode" data-arg="easy">Einfach</button><button data-act="mode" data-arg="pro">Profi</button></div>
   <div class="sp"></div>
@@ -334,7 +335,8 @@ const imgCache=new Map();
 function getImg(src){if(!imgCache.has(src))imgCache.set(src,loadImg(src));return imgCache.get(src);}
 
 // ---------- Konstanten ----------
-const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\"><circle cx=\"125\" cy=\"125\" r=\"118\" fill=\"#1f4fa6\"/><path d=\"M125 44c-52 0-92 32-92 74 0 26 15 48 39 61l-14 36 40-27c9 2 18 4 27 4 52 0 92-33 92-74s-40-74-92-74z\" fill=\"#fff\" stroke=\"#111318\" stroke-width=\"9\" stroke-linejoin=\"round\"/><clipPath id=\"{ID}\"><path d=\"M125 53c-47 0-83 29-83 65s36 65 83 65 83-29 83-65-36-65-83-65z\"/></clipPath><g clip-path=\"url(#{ID})\"><svg x=\"72\" y=\"58\" width=\"112\" height=\"110\" viewBox=\"0 0 220 215\"> <g fill=\"#1f4fa6\"> <path d=\"M8 101H46V123H10Z\"/><path d=\"M210 103L160 161L170 167L211 120Z\"/> <path d=\"M98 166H152L162 180H78L90 172Z\"/><path d=\"M107 182a13 13 0 0 1 26 0Z\"/> </g> <g fill=\"none\" stroke=\"#111318\" stroke-width=\"3.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"> <path d=\"M75 20V31M75 31L57 77M75 31L90 75\"/><path d=\"M45 87Q46 77 75 76Q103 77 104 89\"/> <path d=\"M47 87V183M101 90V166\"/><path d=\"M90 75L131 28L208 97\"/><path d=\"M16 145H46\"/> <path d=\"M78 180V206M162 180V197\"/><path d=\"M107 206V182a13 13 0 0 1 26 0V206\"/> </g> <g fill=\"#111318\"> <rect x=\"52\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/><rect x=\"66\" y=\"84\" width=\"9\" height=\"12\" rx=\"1\"/><rect x=\"88\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/> <rect x=\"52\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/><rect x=\"66\" y=\"110\" width=\"9\" height=\"14\" rx=\"1\"/><rect x=\"88\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/> <rect x=\"52\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/><rect x=\"66\" y=\"142\" width=\"9\" height=\"15\" rx=\"1\"/><rect x=\"88\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/> <path d=\"M116 80v-6a3.5 3.5 0 0 1 7 0v6z\"/><path d=\"M137 80v-6a3.5 3.5 0 0 1 7 0v6z\"/> <path d=\"M103 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M125 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M148 104v-7a5 5 0 0 1 10 0v7z\"/> <rect x=\"103\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"103\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"62\" y=\"185\" width=\"10\" height=\"9\" rx=\"1\"/> </g> <path stroke=\"#fff\" stroke-width=\"1.2\" d=\"M108 118v13M130 118v13M153 118v13M108 148v13M130 148v13M153 148v13M70.5 84v12M70.5 110v14M70.5 142v15M103 124.5h10M125 124.5h10M148 124.5h10M103 154.5h10M125 154.5h10M148 154.5h10\"/> </svg></g></svg>";
+const LOGO=(window.BRAND&&BRAND.logo)||'';
+const BRAND_NAME=(window.BRAND&&BRAND.name)||'Comic';
 const RES=2; // Auflösung der Zeichen-Ebenen
 const FONTS=[
   {id:'Comic Neue',name:'Comic',easy:1},{id:'Andika',name:'Leseschrift',easy:1},{id:'Patrick Hand',name:'Handschrift',easy:1},
@@ -1133,7 +1135,7 @@ async function renderStart(){const m=$('#modal');m.classList.remove('hidden');le
   const LW=nc.format==='l'?84:60,LH=nc.format==='l'?60:84;const lays=LAYOUTS.filter(l=>EASY_LAYOUTS.includes(l.id)||['l4b','l6b','act4','s3','cover'].includes(l.id));
   const ch=(window.APP&&APP.changes)||[];
   m.innerHTML=`<div class="card">${comic?`<button class="x" data-act="closeModal" title="Schliessen">${icon('x',18)}</button>`:''}
-  <div class="hero">${logoSVG('lgBig')}<div><h1>ALComic</h1><p>Plant, zeichnet und beschriftet euren eigenen Comic.</p><span class="ver">Version ${esc((window.APP&&APP.version)||'dev')}</span></div></div>
+  <div class="hero">${logoSVG('lgBig')}<div><h1>${esc(BRAND_NAME)}</h1><p>Plant, zeichnet und beschriftet euren eigenen Comic.</p><span class="ver">Version ${esc((window.APP&&APP.version)||'dev')}</span></div></div>
   <div class="steps4"><div style="background:var(--blue-l)">1 · Seiten<span>Layout, Fotos, Hintergründe</span></div><div style="background:var(--purple-l)">2 · Geschichte<span>Drehbuch und Sprechblasen</span></div><div style="background:var(--green-l)">3 · Zeichnen<span>Skizze, Linien, Ausmalen</span></div><div style="background:var(--orange-l)">4 · Fertig<span>Lesen, Drucken, Speichern</span></div></div>
   <div class="startgrid"><div class="sec"><h3>Neuer Comic</h3>
     <label class="lbl" style="margin-top:0;display:block" for="ncTitle">Wie heisst euer Comic?</label><input id="ncTitle" class="in" placeholder="z.B. Das Geheimnis im Schulhaus" maxlength="80" value="${esc(nc.title||'')}" oninput="nc.title=this.value">
@@ -1155,7 +1157,7 @@ async function showReader(i){if(!comic)return;commitFloat();flushLayers();rdIdx=
 // ---------- Hilfe-Modus (wie im AL-Podcast-Studio) ----------
 const HELP=[
  ['#helpBtn','Hilfe','Schaltet den Hilfe-Modus ein und aus. Die Taste Esc beendet ihn.'],
- ['.brand','ALComic – Übersicht','Zurück zur Übersicht: neuen Comic anlegen oder gespeicherte Comics öffnen.'],
+ ['.brand','Übersicht','Zurück zur Übersicht: neuen Comic anlegen oder gespeicherte Comics öffnen.'],
  ['#title','Titel des Comics','Der Name eures Comics. Er wird auch für die gespeicherte Datei verwendet.'],
  ['#modeSeg [data-arg=easy]','Einfacher Modus','Weniger Knöpfe, grössere Symbole – ideal für jüngere Kinder.'],
  ['#modeSeg [data-arg=pro]','Profi-Modus','Alle Werkzeuge: Drehbuch, Skizze, Ebenen, Pinsel, Formen und Filter.'],
@@ -1289,6 +1291,7 @@ document.addEventListener('keydown',e=>{if(!HP.on)return;if(e.key==='Escape'){e.
 
 // ---------- Los geht's ----------
 (async function init(){
+  document.title=BRAND_NAME;$$('[data-brand-name]').forEach(e=>e.textContent=BRAND_NAME);if(LOGO){const l=document.createElement('link');l.rel='icon';l.href='data:image/svg+xml,'+encodeURIComponent(logoSVG('fav'));document.head.append(l);}
   $('#topLogo').innerHTML=logoSVG('lgTop');$('#bUndo').innerHTML=icon('undo',19);$('#bRedo').innerHTML=icon('redo',19);$('#bFit').innerHTML=icon('fit',18);
   $('#bSave').innerHTML=icon('save',17)+'<span>Speichern</span>';$('#bLib').innerHTML=icon('books',17)+'<span>Meine Comics</span>';$('#bAddPage').innerHTML=icon('plus',17)+'Neue Seite';
   await idb.open();

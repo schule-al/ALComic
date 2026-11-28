@@ -1,0 +1,10 @@
+{
+ "id": "ch",
+ "name": "Comic-Studio",
+ "file": "Comic-Studio.html",
+ "themes": [
+  "standard"
+ ],
+ "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\"><circle cx=\"125\" cy=\"125\" r=\"118\" fill=\"#ffd23f\"/><path d=\"M125 44c-52 0-92 32-92 74 0 26 15 48 39 61l-14 36 40-27c9 2 18 4 27 4 52 0 92-33 92-74s-40-74-92-74z\" fill=\"#fff\" stroke=\"#111318\" stroke-width=\"9\" stroke-linejoin=\"round\"/><circle cx=\"88\" cy=\"118\" r=\"11\" fill=\"#111318\"/><circle cx=\"125\" cy=\"118\" r=\"11\" fill=\"#111318\"/><circle cx=\"162\" cy=\"118\" r=\"11\" fill=\"#e2373f\"/></svg>",
+ "hinweis": "Name und Logo provisorisch – beim Beta-Start festlegen"
+}

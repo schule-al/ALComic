@@ -7,6 +7,20 @@ Ersatz für die App «Comic Life» (plasq), die an der Schule nicht mehr verfüg
 
 Aus Comic Life übernommen: Vorlagen/Seitenaufteilungen, Sprechblasen-Arten mit Zeiger, Erzähler-Kästen, 3D-Lettering für Geräusche und Titel, Script-Editor (→ Drehbuch mit Ziehen auf die Seite), Fotos in Bildfenstern mit Filtern, «Instant Alpha» (→ Hintergrund entfernen), Speedlines/Raster/Verläufe, Stile auf alle übertragen, Drucken.
 
+## Zwei Varianten – ein Programm
+Es gibt **einen gemeinsamen Programmcode**. Die AL-Version ist nur ein **Skin**: Name, Logo und (später) Farb-Themes. Alles andere läuft in beiden Varianten genau gleich und ist Byte für Byte identisch (wird beim Bauen automatisch geprüft). Details: `docs/code-aufbau.md`.
+
+**Bis zur Beta pausiert (Entscheid 28.11.2026):** Während der Alpha wird nur die AL-Version gebaut, getestet und ausgeliefert. Die allgemeine Variante (`brands/pausiert/ch.json`) für die ganze Schweiz, andere Schulprojekte und andere Länder wird erst ab der Beta wieder gebaut und getestet. Bis dahin wird **nicht** zwischen den Varianten hin und her geprüft. Am 28.11.2026 einmal kontrolliert: baut und startet fehlerfrei.
+
+| | ALComic (Schulhaus Altstetterstrasse) | allgemeine Variante – pausiert |
+|---|---|---|
+| Datei | ALComic.html | Comic-Studio.html (provisorisch) |
+| Name | ALComic | «Comic-Studio» (provisorisch, beim Beta-Start festlegen) |
+| Logo | Schulhaus in der Sprechblase (blau/schwarz/weiss) | gelber Kreis, weisse Sprechblase mit drei Punkten (provisorisch) |
+| Themes | Standard (weitere Schulhaus-Themes möglich) | Standard |
+
+Comic-Dateien (.alcomic) lassen sich in beiden Varianten öffnen.
+
 ## GitHub
 - Repository: `mrprimeminister6/ALComic` (privat), seit Alpha 0.2 mit Code, fertiger Datei, Changelog und Doku.
 - Jede neue Version wird dort hochgeladen (Code in `src/`, fertige Datei in `dist/`, Changelog, diese Übersicht).
@@ -22,9 +36,17 @@ Aus Comic Life übernommen: Vorlagen/Seitenaufteilungen, Sprechblasen-Arten mit 
 - Die App selbst ist schlicht; bunt sind die Inhalte, die die Kinder gestalten.
 - Schriften Fredoka (Oberfläche) sowie Comic Neue, Andika, Patrick Hand, Bangers, Permanent Marker, Luckiest Guy (Comic) von Google Fonts. Ohne Internet: Ersatzschriften.
 
+## Beim Beta-Start (Checkliste)
+- **Mit Nic besprechen**, ob und wie die App veröffentlicht wird.
+- Name und Logo der allgemeinen Variante festlegen.
+- `brands/pausiert/ch.json` nach `brands/` verschieben, bauen, testen und ebenfalls auf GitHub hochladen. Ab dann werden beide Varianten bei jeder Version gebaut und getestet.
+- Themes festlegen (z.B. Standard, Schulhaus-Farben, Hoher Kontrast).
+
 ## Arbeitsweise
 - Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.3, 0.4 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Changelog, in der App («Was ist neu?») und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
 - Vor dem Hochladen: `python3 build.py`, `python3 tests/smoke.py`, `python3 tests/screens.py`.
+- Während der Alpha: nur die AL-Version bauen und testen. Ab Beta beide Varianten.
+- Im gemeinsamen Code keine Markennamen oder Logos fest einbauen (das Build-Skript prüft das). Die AL-Version unterscheidet sich nur durch Name, Logo und Themes.
 - Ab und zu bei Nic nachfragen: Wurde ALComic schon im Unterricht gebraucht? Was fehlt?
 
 ## Offene Punkte / Ideen

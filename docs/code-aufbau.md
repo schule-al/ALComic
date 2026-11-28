@@ -1,10 +1,13 @@
 # Code-Aufbau
 
-Stand: Alpha 0.2 · Code in `src/app.html`, fertige Datei in `dist/ALComic.html`
+Stand: Alpha 0.2 · Code in `src/app.html`, Marken in `brands/`, fertige Datei in `dist/ALComic.html`
 
-## Prinzip
-- **Eine Datei** (`src/app.html`): HTML, CSS und JavaScript. Keine Bibliotheken, keine Installation.
-- **Build** (`build.py`): ersetzt nur den Block zwischen `<!-- VERSION:START -->` und `<!-- VERSION:END -->` durch `window.APP={version, changes}` (aus `CHANGELOG.md`) und schreibt `dist/ALComic.html`. `src/app.html` läuft auch ungebaut (Version «dev»).
+## Prinzip: ein Programm, Marken als Skin
+- **Ein gemeinsamer Code** (`src/app.html`): HTML, CSS und JavaScript. Keine Bibliotheken, keine Installation. Er enthält **keinen Markennamen und kein Logo**.
+- **Marken-Dateien** (`brands/al.json`, pausiert: `brands/pausiert/ch.json`): `id`, `name`, `file`, `themes`, `logo` (SVG mit Platzhalter `{ID}` für eindeutige IDs).
+- **Build** (`build.py`): setzt pro aktiver Marke nur den Block zwischen `<!-- BRAND:START -->` und `<!-- BRAND:END -->` ein (`window.BRAND={…}`), trägt Version und «Was ist neu?» aus `CHANGELOG.md` ein (`window.APP`) und schreibt `dist/<Datei>`. Prüft, dass kein Markenname im gemeinsamen Code steht und dass alle Varianten ausserhalb des Marken-Blocks identisch sind. Marken in `brands/pausiert/` werden nicht gebaut.
+- Zur Laufzeit liest der Code `window.BRAND`: Fenstertitel, Name (`[data-brand-name]`, Startseite), Logo (Kopfzeile, Startseite, Favicon).
+- `src/app.html` läuft auch ungebaut (Name «Comic», Version «dev»).
 - **Tests** (`tests/`): headless Chrome mit Playwright.
 
 ## Aufbau der Seite (Ebenen von unten nach oben)

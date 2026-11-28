@@ -26,9 +26,17 @@ Comics werden automatisch im Browser gespeichert. Am Ende der Lektion als Datei 
 - **Fertig:** Lesemodus, Drucken, PNG-Export, Ausmal-Vorlagen (ohne Farbe, leere Blasen, leere Seite).
 - **Hilfe-Modus** wie in den anderen AL-Apps, Rückgängig/Wiederholen, automatisches Speichern.
 
+## Zwei Varianten, ein Programm
+Der gemeinsame Code liegt in `src/app.html`. Die Varianten unterscheiden sich nur im Marken-Block (Name, Logo, Themes) – die AL-Version ist ein Skin.
+
+| Variante | Marke | Status |
+|---|---|---|
+| ALComic (Schule Altstetterstrasse) | `brands/al.json` | aktiv |
+| allgemeine Variante (ganze Schweiz, andere Schulen und Länder) | `brands/pausiert/ch.json` | pausiert bis zur Beta |
+
 ## Entwickeln
 ```
-python3 build.py          # baut dist/ALComic.html (Version und «Was ist neu?» aus CHANGELOG.md)
+python3 build.py          # baut dist/<Variante>.html, prüft gleichen Code; Version aus CHANGELOG.md
 python3 tests/smoke.py    # Funktionstest (headless Chrome, Playwright)
 python3 tests/screens.py  # Bildschirmgrössen; mit --bilder neue Bildschirmfotos für docs/bilder
 ```
