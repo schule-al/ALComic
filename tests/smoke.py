@@ -74,6 +74,14 @@ async def main():
         # Sprechblasen + eigenes Wort
         await pg.click('[data-act=tab][data-arg=text]')
         await pg.click('#panel [data-act=newEl][data-arg=thought]')
+        await pg.click('#panel [data-act=stkSet][data-arg=manga]')
+        await pg.click('#panel [data-act=newSticker][data-arg=chibifroh]')
+        check('Manga-Sticker eingefügt', await pg.evaluate("page().elements.at(-1).stk") == 'chibifroh')
+        await pg.click('#panel [data-act=elStk][data-arg=glitzer]')
+        check('Sticker wechseln', await pg.evaluate("page().elements.at(-1).stk") == 'glitzer')
+        await pg.click('#panel [data-act=stkSet][data-arg=comic]')
+        await pg.click('#panel [data-act=newSticker][data-arg=herz]')
+        await pg.mouse.click(*P(40, box['height'] - 30))
         await pg.fill('#sfxWord', 'PENG!')
         await pg.click('#panel [data-act=newSfx][data-arg="1"]')
         check('Eigenes Geräusch-Wort', await pg.evaluate("page().elements.at(-1).text") == 'PENG!')
@@ -150,12 +158,16 @@ async def main():
         # Bibliothek + erneut öffnen
         await pg.click('header #bLib'); await pg.wait_for_timeout(1500)
         await pg.click('[data-act=openComic]'); await pg.wait_for_timeout(800)
-        check('Wieder öffnen', await pg.evaluate('page().elements.length') >= 6)
+        check('Wieder öffnen', await pg.evaluate('page().elements.length') >= 8)
         # Datei öffnen
         await pg.click('header #bLib'); await pg.wait_for_timeout(800)
         async with pg.expect_file_chooser() as fc: await pg.click('#modal [data-act=openFile]')
         await (await fc.value).set_files(str(TMP / 'x.alcomic')); await pg.wait_for_timeout(800)
         check('Datei öffnen', await pg.evaluate('comic.title') == 'Hamster-Alarm')
+        import re
+        html = APP.read_text()
+        emo = re.findall('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\uFE0F]', html)
+        check('Keine Emojis in der App-Datei', not emo, ''.join(sorted(set(emo)))[:40])
         check('Keine JS-Fehler', not errs, '; '.join(errs)[:300])
         await b.close()
     print('\n' + ('ALLES OK' if not fails else f'{len(fails)} FEHLER: ' + ', '.join(fails)))

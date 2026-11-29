@@ -1,7 +1,7 @@
 # ALComic
 
 Eine Comic-App für Schulkinder – als Ersatz für «Comic Life». Entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
-Aktuelle Version: **Alpha 0.5** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
+Aktuelle Version: **Alpha 0.6** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
 ## Benutzen
 1. [`dist/ALComic.html`](dist/ALComic.html) herunterladen.
@@ -22,7 +22,7 @@ Comics werden automatisch im Browser gespeichert. Am Ende der Lektion als Datei 
 - **Zwei Modi:** *Einfach* (4 Schritte, grosse Knöpfe – auch für Jüngere) und *Profi* (7 Schritte, alle Werkzeuge). Jederzeit umschaltbar.
 - **Seiten:** 20 Seitenaufteilungen (1–9 Bilder, Streifen, schräge Action-Layouts), Fenster teilen und Ecken verschieben, Fotos mit Comic-Filtern (Comic, Pop-Art, Raster, Retro …) und **«Foto anpassen»** (ganzes Foto sichtbar, Teil ausserhalb des Fensters blass, verschieben, skalieren, einrasten), Hintergründe (Action-Linien, Strahlen, Tempo-Linien, Raster, Verlauf).
 - **Drehbuch:** Story-Plan (Wer? Wo? Problem? Ende?) und Zeilen pro Bild, per Ziehen oder «Alles verteilen» auf die Seite.
-- **Sprechblasen:** Sprechen, Denken, Rufen, Flüstern, Eckig, Funk, Erzähler – Zeiger zur Figur, 6 Schriften, wachsen bei langem Text mit. Geräusche und Titel in 3D-Schrift mit **eigenem Wort**, Sticker, eigene Bilder mit «Hintergrund entfernen».
+- **Sprechblasen:** Sprechen, Denken, Rufen, Flüstern, Eckig, Funk, Erzähler – Zeiger zur Figur, 6 Schriften, wachsen bei langem Text mit. Geräusche und Titel in 3D-Schrift mit **eigenem Wort**, gezeichnete Sticker im Comic- und Manga-Stil, eigene Bilder mit «Hintergrund entfernen».
 - **Zeichnen:** Ebenen Skizze / Linien / Farbe, Bleistift, Filzstift, Tusche, Pinsel, Spray, Radierer, Farbeimer, «Im Bildfenster bleiben». Linie, Rechteck, Kreis und Pfeil bleiben bearbeitbare Objekte.
 - **Auswählen:** Objekte anklicken und verschieben, vergrössern, drehen, ändern. Rahmen um Gezeichnetes ziehen, um es zu verschieben oder zu skalieren.
 - **Fertig:** Lesemodus, Drucken, PNG-Export, Ausmal-Vorlagen (ohne Farbe, leere Blasen, leere Seite).

@@ -2,6 +2,11 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Dieselbe Liste steht in der App auf der Startseite unter «Was ist neu?».
 
+## Alpha 0.6
+- Neu: Eigene, gezeichnete Sticker statt Emojis – 23 im Comic-Stil (Gesichter, Herz, Stern, Idee, Blitz, Knall, Wetter …) und 16 im Manga-Stil (Wutader, Schweisstropfen, Erröten, Glitzer, Aufprall, Düster, Schlafblase, Chibi-Gesichter …). Umschalten mit «Comic» und «Manga».
+- Neu: Sticker wechseln: Sticker auswählen und einen anderen anklicken – Grösse und Platz bleiben (auch per Rechtsklick).
+- Geändert: Sticker sehen jetzt auf allen Computern gleich aus und werden scharf gedruckt. Ältere Comics mit Emoji-Stickern lassen sich weiterhin öffnen.
+
 ## Alpha 0.5
 - Neu: Rechtsklick-Menü auf der Seite: Auf Bildfenstern (Foto einfügen, Ausschnitt wählen, Foto ersetzen, Foto entfernen, Muster entfernen, Teilen, Löschen), auf Blasen, Formen, Bildern und Stickern (Text schreiben, Eigenschaften, Ausschneiden, Kopieren, Duplizieren, nach vorne/hinten, Löschen), auf leeren Stellen (Hier einfügen, Sprechblase/Erzähler/Geräusch hier) und in der Seitenliste.
 - Neu: Kopieren, Ausschneiden und Einfügen von Blasen und Formen (auch Strg+C, Strg+X, Strg+V).
