@@ -175,6 +175,7 @@ body.easy .fbtn{font-size:20px;padding:6px 12px}
 .btn.danger:hover{background:var(--red-l);border-color:#f6c3c5}
 .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.sm{min-height:34px;padding:4px 10px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;pointer-events:none}
 .btn.full{width:100%;margin-top:7px}
 .btn.big{font-size:18px;padding:11px 20px;min-height:52px;border-radius:14px;justify-content:center}
 .btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -185,6 +186,30 @@ body.easy .fbtn{font-size:20px;padding:6px 12px}
 .lay.on{border-color:var(--blue);background:var(--blue-l)}
 .lay svg{display:block;width:100%;height:auto}
 body.easy .layouts{grid-template-columns:repeat(3,1fr)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.lay-wrap{position:relative;display:grid}
+.lay-del{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;color:var(--soft);display:grid;place-items:center;padding:0;opacity:0;transition:opacity .15s}
+.lay-wrap:hover .lay-del,.lay-del:focus{opacity:1}
+.lay-del:hover{color:var(--red);border-color:var(--red)}
+@media (hover:none){.lay-del{opacity:1}}
+.lay.new{border-style:dashed;color:var(--soft);font-size:11px;font-weight:600;gap:3px;align-content:center;min-height:54px;text-align:center;line-height:1.1}
+.lay.new:hover{color:var(--blue);border-color:var(--blue)}
+.lay.new svg{width:24px;height:24px;flex:none}
+.lename{font-size:10.5px;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.le-card{width:min(1000px,96vw)}
+.le{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start;margin-top:10px}
+.lestage{background:#f3ede2;border-radius:16px;padding:14px;display:grid;place-items:center}
+#leSvg{display:block;max-width:100%;max-height:68vh;width:auto;height:68vh;background:#fff;border-radius:4px;box-shadow:0 4px 18px rgba(35,28,51,.16);touch-action:none;cursor:crosshair;user-select:none}
+.le.landscape #leSvg{height:auto;width:100%}
+.lep{fill:#eef2fb;stroke:#231c33;stroke-width:4}
+.lenum{font:600 30px Fredoka,sans-serif;fill:#9aa3bd;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.le.del #leSvg{cursor:pointer}
+.le.del .lep:hover{fill:#fde2e4;stroke:var(--red)}
+#leLine{stroke:var(--red);stroke-width:5;stroke-dasharray:14 9;stroke-linecap:round;pointer-events:none}
+.leside .tbtn{min-height:64px}
+.leside .btnrow .btn{flex:1;justify-content:center}
+.lecount{font-weight:600;margin:12px 0 0;color:var(--soft);font-size:13px}
+@media (max-width:760px){.le{grid-template-columns:1fr}#leSvg{height:52vh}}
 .letters{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .lbtn{border:2px solid var(--line);border-radius:10px;background:#fff;padding:7px 6px;font-size:22px;line-height:1.1;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
 .lbtn:hover{border-color:var(--line2);background:var(--panel)}
@@ -302,7 +327,7 @@ body.helpmode :is(#helpBtn,[data-act=tab],[data-act=goPage],[data-act=closeModal
 </head>
 <body class="easy">
 <!-- BRAND:START (wird von build.py ersetzt) --><script>window.BRAND={"id": "al", "name": "ALComic", "themes": ["standard"], "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\"><circle cx=\"125\" cy=\"125\" r=\"118\" fill=\"#1f4fa6\"/><path d=\"M125 44c-52 0-92 32-92 74 0 26 15 48 39 61l-14 36 40-27c9 2 18 4 27 4 52 0 92-33 92-74s-40-74-92-74z\" fill=\"#fff\" stroke=\"#111318\" stroke-width=\"9\" stroke-linejoin=\"round\"/><clipPath id=\"{ID}\"><path d=\"M125 53c-47 0-83 29-83 65s36 65 83 65 83-29 83-65-36-65-83-65z\"/><\/clipPath><g clip-path=\"url(#{ID})\"><svg x=\"72\" y=\"58\" width=\"112\" height=\"110\" viewBox=\"0 0 220 215\"> <g fill=\"#1f4fa6\"> <path d=\"M8 101H46V123H10Z\"/><path d=\"M210 103L160 161L170 167L211 120Z\"/> <path d=\"M98 166H152L162 180H78L90 172Z\"/><path d=\"M107 182a13 13 0 0 1 26 0Z\"/> <\/g> <g fill=\"none\" stroke=\"#111318\" stroke-width=\"3.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"> <path d=\"M75 20V31M75 31L57 77M75 31L90 75\"/><path d=\"M45 87Q46 77 75 76Q103 77 104 89\"/> <path d=\"M47 87V183M101 90V166\"/><path d=\"M90 75L131 28L208 97\"/><path d=\"M16 145H46\"/> <path d=\"M78 180V206M162 180V197\"/><path d=\"M107 206V182a13 13 0 0 1 26 0V206\"/> <\/g> <g fill=\"#111318\"> <rect x=\"52\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/><rect x=\"66\" y=\"84\" width=\"9\" height=\"12\" rx=\"1\"/><rect x=\"88\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/> <rect x=\"52\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/><rect x=\"66\" y=\"110\" width=\"9\" height=\"14\" rx=\"1\"/><rect x=\"88\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/> <rect x=\"52\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/><rect x=\"66\" y=\"142\" width=\"9\" height=\"15\" rx=\"1\"/><rect x=\"88\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/> <path d=\"M116 80v-6a3.5 3.5 0 0 1 7 0v6z\"/><path d=\"M137 80v-6a3.5 3.5 0 0 1 7 0v6z\"/> <path d=\"M103 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M125 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M148 104v-7a5 5 0 0 1 10 0v7z\"/> <rect x=\"103\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"103\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"62\" y=\"185\" width=\"10\" height=\"9\" rx=\"1\"/> <\/g> <path stroke=\"#fff\" stroke-width=\"1.2\" d=\"M108 118v13M130 118v13M153 118v13M108 148v13M130 148v13M153 148v13M70.5 84v12M70.5 110v14M70.5 142v15M103 124.5h10M125 124.5h10M148 124.5h10M103 154.5h10M125 154.5h10M148 154.5h10\"/> <\/svg><\/g><\/svg>"};</script><!-- BRAND:END -->
-<!-- VERSION:START --><script>window.APP={"version": "Alpha 0.6", "changes": [{"v": "Alpha 0.6", "items": ["Neu: Eigene, gezeichnete Sticker statt Emojis – 23 im Comic-Stil (Gesichter, Herz, Stern, Idee, Blitz, Knall, Wetter …) und 16 im Manga-Stil (Wutader, Schweisstropfen, Erröten, Glitzer, Aufprall, Düster, Schlafblase, Chibi-Gesichter …). Umschalten mit «Comic» und «Manga».", "Neu: Sticker wechseln: Sticker auswählen und einen anderen anklicken – Grösse und Platz bleiben (auch per Rechtsklick).", "Geändert: Sticker sehen jetzt auf allen Computern gleich aus und werden scharf gedruckt. Ältere Comics mit Emoji-Stickern lassen sich weiterhin öffnen."]}, {"v": "Alpha 0.5", "items": ["Neu: Rechtsklick-Menü auf der Seite: Auf Bildfenstern (Foto einfügen, Ausschnitt wählen, Foto ersetzen, Foto entfernen, Muster entfernen, Teilen, Löschen), auf Blasen, Formen, Bildern und Stickern (Text schreiben, Eigenschaften, Ausschneiden, Kopieren, Duplizieren, nach vorne/hinten, Löschen), auf leeren Stellen (Hier einfügen, Sprechblase/Erzähler/Geräusch hier) und in der Seitenliste.", "Neu: Kopieren, Ausschneiden und Einfügen von Blasen und Formen (auch Strg+C, Strg+X, Strg+V).", "Neu: Fotos lassen sich mit Entf oder Rücktaste entfernen (Bildfenster auswählen oder in «Foto anpassen»), zusätzlich Knopf «Foto entfernen» beim Anpassen.", "Geändert: Entf und Rücktaste löschen ausgewählte Blasen, Formen und Zeichnungs-Bereiche; alles mit «Rückgängig» wiederherstellbar."]}, {"v": "Alpha 0.4", "items": ["Geändert: Keine Emojis mehr in Knöpfen, Meldungen und im Hilfe-Modus – überall schlichte Symbole oder Text."]}, {"v": "Alpha 0.3", "items": ["Neu: «Foto anpassen»: Nach dem Einfügen eines Fotos sieht man das ganze Foto. Der Teil ausserhalb des Bildfensters erscheint blass – so sieht man genau, was im Comic sichtbar ist.", "Neu: Foto mit der Maus verschieben, an den Ecken grösser oder kleiner ziehen (oder Mausrad). Die Ansicht zoomt automatisch so, dass immer das ganze Foto zu sehen ist.", "Neu: Kanten des Fotos rasten am Fensterrand und in der Mitte ein (abschaltbar). Knöpfe «Fenster füllen» und «Ganzes Foto im Fenster».", "Neu: Doppelklick auf ein Bildfenster fügt ein Foto ein oder öffnet «Foto anpassen». Später wieder über «Ausschnitt wählen»."]}, {"v": "Alpha 0.2", "items": ["Neu: Name «ALComic» und ein ruhigeres, schlichtes Design im Stil der anderen AL-Apps, mit Logo (Schulhaus in der Sprechblase).", "Neu: Hilfe-Modus: Knopf «? Hilfe» unten rechts. Beim Darüberfahren erklärt eine Box, was jeder Knopf, jedes Werkzeug und jeder Bereich macht. Klicken ändert nichts, Esc beendet.", "Neu: Werkzeug «Auswählen» beim Zeichnen und Malen: Formen, Pfeile und Blasen anklicken, verschieben, grösser oder kleiner machen, drehen, Farbe und Dicke ändern.", "Neu: Mit «Auswählen» einen Rahmen um Gezeichnetes ziehen: Der Bereich lässt sich verschieben, vergrössern, verkleinern oder mit Entf löschen.", "Neu: Linie, Rechteck, Kreis und Pfeil bleiben eigene Objekte und können jederzeit wieder bearbeitet werden.", "Neu: Eigenes Wort für Geräusche und Titel, z.B. «PENG!» oder «KRACH!», in allen Schrift-Stilen.", "Geändert: Comics werden als «.alcomic» gespeichert, mit Datum und Uhrzeit im Namen, z.B. «Hamster-Alarm_2026-11-28_14-30.alcomic». Ältere «.comic»-Dateien lassen sich weiterhin öffnen.", "Geändert: Schlichte Symbole statt Emojis bei Werkzeugen und Knöpfen."]}, {"v": "Alpha 0.1", "items": ["Erste Version (damals «Comic-Planer»): 20 Seitenaufteilungen, 7 Sprechblasen-Arten, Drehbuch mit Story-Plan, Skizze/Linien/Farbe als Ebenen, Fotos mit Comic-Filtern, Hintergrund-Muster, Geräusche, Sticker, Einfach- und Profi-Modus, Drucken, Ausmal-Vorlagen, PNG-Export und automatisches Speichern im Browser."]}]};</script><!-- VERSION:END -->
+<!-- VERSION:START --><script>window.APP={"version": "Alpha 0.7", "changes": [{"v": "Alpha 0.7", "items": ["Neu: «Selber aufteilen» – die Seite wie mit einer Schere selber in Bildfenster zerschneiden: Linie quer durch ein Fenster ziehen (fast gerade Linien rasten waagrecht oder senkrecht ein, schräge gehen auch), Fenster löschen, Rückgängig, Neu beginnen oder bei der Aufteilung der aktuellen Seite weitermachen.", "Neu: Eigene Aufteilungen werden mit Namen als Vorlage gespeichert und stehen unter «Eigene Aufteilungen» bereit – beim Bearbeiten (Einfach und Profi) und auf der Startseite für neue Comics, im Hoch- und Querformat.", "Neu: Die Vorlagen bleiben im Browser gespeichert und reisen in der Comic-Datei mit. Wer einen Comic auf einem anderen Computer öffnet, hat seine Vorlagen dort auch."]}, {"v": "Alpha 0.6", "items": ["Neu: Eigene, gezeichnete Sticker statt Emojis – 23 im Comic-Stil (Gesichter, Herz, Stern, Idee, Blitz, Knall, Wetter …) und 16 im Manga-Stil (Wutader, Schweisstropfen, Erröten, Glitzer, Aufprall, Düster, Schlafblase, Chibi-Gesichter …). Umschalten mit «Comic» und «Manga».", "Neu: Sticker wechseln: Sticker auswählen und einen anderen anklicken – Grösse und Platz bleiben (auch per Rechtsklick).", "Geändert: Sticker sehen jetzt auf allen Computern gleich aus und werden scharf gedruckt. Ältere Comics mit Emoji-Stickern lassen sich weiterhin öffnen."]}, {"v": "Alpha 0.5", "items": ["Neu: Rechtsklick-Menü auf der Seite: Auf Bildfenstern (Foto einfügen, Ausschnitt wählen, Foto ersetzen, Foto entfernen, Muster entfernen, Teilen, Löschen), auf Blasen, Formen, Bildern und Stickern (Text schreiben, Eigenschaften, Ausschneiden, Kopieren, Duplizieren, nach vorne/hinten, Löschen), auf leeren Stellen (Hier einfügen, Sprechblase/Erzähler/Geräusch hier) und in der Seitenliste.", "Neu: Kopieren, Ausschneiden und Einfügen von Blasen und Formen (auch Strg+C, Strg+X, Strg+V).", "Neu: Fotos lassen sich mit Entf oder Rücktaste entfernen (Bildfenster auswählen oder in «Foto anpassen»), zusätzlich Knopf «Foto entfernen» beim Anpassen.", "Geändert: Entf und Rücktaste löschen ausgewählte Blasen, Formen und Zeichnungs-Bereiche; alles mit «Rückgängig» wiederherstellbar."]}, {"v": "Alpha 0.4", "items": ["Geändert: Keine Emojis mehr in Knöpfen, Meldungen und im Hilfe-Modus – überall schlichte Symbole oder Text."]}, {"v": "Alpha 0.3", "items": ["Neu: «Foto anpassen»: Nach dem Einfügen eines Fotos sieht man das ganze Foto. Der Teil ausserhalb des Bildfensters erscheint blass – so sieht man genau, was im Comic sichtbar ist.", "Neu: Foto mit der Maus verschieben, an den Ecken grösser oder kleiner ziehen (oder Mausrad). Die Ansicht zoomt automatisch so, dass immer das ganze Foto zu sehen ist.", "Neu: Kanten des Fotos rasten am Fensterrand und in der Mitte ein (abschaltbar). Knöpfe «Fenster füllen» und «Ganzes Foto im Fenster».", "Neu: Doppelklick auf ein Bildfenster fügt ein Foto ein oder öffnet «Foto anpassen». Später wieder über «Ausschnitt wählen»."]}, {"v": "Alpha 0.2", "items": ["Neu: Name «ALComic» und ein ruhigeres, schlichtes Design im Stil der anderen AL-Apps, mit Logo (Schulhaus in der Sprechblase).", "Neu: Hilfe-Modus: Knopf «? Hilfe» unten rechts. Beim Darüberfahren erklärt eine Box, was jeder Knopf, jedes Werkzeug und jeder Bereich macht. Klicken ändert nichts, Esc beendet.", "Neu: Werkzeug «Auswählen» beim Zeichnen und Malen: Formen, Pfeile und Blasen anklicken, verschieben, grösser oder kleiner machen, drehen, Farbe und Dicke ändern.", "Neu: Mit «Auswählen» einen Rahmen um Gezeichnetes ziehen: Der Bereich lässt sich verschieben, vergrössern, verkleinern oder mit Entf löschen.", "Neu: Linie, Rechteck, Kreis und Pfeil bleiben eigene Objekte und können jederzeit wieder bearbeitet werden.", "Neu: Eigenes Wort für Geräusche und Titel, z.B. «PENG!» oder «KRACH!», in allen Schrift-Stilen.", "Geändert: Comics werden als «.alcomic» gespeichert, mit Datum und Uhrzeit im Namen, z.B. «Hamster-Alarm_2026-11-28_14-30.alcomic». Ältere «.comic»-Dateien lassen sich weiterhin öffnen.", "Geändert: Schlichte Symbole statt Emojis bei Werkzeugen und Knöpfen."]}]};</script><!-- VERSION:END -->
 <header class="top">
   <button class="brand" data-act="library" title="Meine Comics"><span id="topLogo"></span><b data-brand-name></b></button>
   <input id="title" class="title-in" placeholder="Titel des Comics" maxlength="80">
@@ -516,11 +541,21 @@ const selEl=()=>selId?findEl(selId):null;
 
 function newPanelProps(){return{fill:'#ffffff',img:null,pat:'none',patColor:'#1d1a2f'};}
 function newPage(layoutId){const pg={id:uid(),layout:layoutId||'l6',gutter:14,margin:28,borderW:3,borderColor:'#1d1a2f',bg:'#ffffff',bgPat:'none',panels:[],elements:[],layers:{sketch:null,ink:null,color:null},script:[]};applyLayout(pg,pg.layout);return pg;}
-function applyLayout(pg,id){const L=LAYOUTS.find(l=>l.id===id);if(!L)return;const old=pg.panels||[];pg.layout=id;
+// ---------- Eigene Seitenaufteilungen (Vorlagen im Browser und in der Comic-Datei) ----------
+const ULKEY='alcomic.layouts';
+const isMyLayout=id=>typeof id==='string'&&id.startsWith('my');
+function userLayouts(){try{const a=JSON.parse(localStorage.getItem(ULKEY)||'[]');return Array.isArray(a)?a.filter(l=>l&&isMyLayout(l.id)&&Array.isArray(l.polys)):[];}catch(e){return [];}}
+function saveUserLayouts(a){try{localStorage.setItem(ULKEY,JSON.stringify(a));return true;}catch(e){toast('Die Vorlage konnte im Browser nicht gespeichert werden.');return false;}}
+function myLayoutList(withComic){const u=userLayouts();if(withComic&&comic&&comic.layouts)for(const l of comic.layouts)if(!u.some(x=>x.id===l.id))u.push(l);return u;}
+function getLayout(id){return LAYOUTS.find(l=>l.id===id)||(isMyLayout(id)?myLayoutList(true).find(l=>l.id===id):null);}
+function syncComicLayouts(){if(!comic||!comic.layouts||!comic.layouts.length)return;const u=userLayouts();let n=0;
+  for(const l of comic.layouts)if(!u.some(x=>x.id===l.id)){u.push(deepClone(l));n++;}if(n)saveUserLayouts(u);}
+function applyLayout(pg,id){const L=getLayout(id);if(!L)return;const old=pg.panels||[];pg.layout=id;
+  if(isMyLayout(id)&&comic){comic.layouts=comic.layouts||[];if(!comic.layouts.some(l=>l.id===id))comic.layouts.push(deepClone(L));}
   pg.panels=computePanels(L,W,H,pg.margin,pg.gutter).map((pts,i)=>({...(old[i]?{fill:old[i].fill,img:old[i].img,pat:old[i].pat,patColor:old[i].patColor}:newPanelProps()),pts}));}
 function setFormat(){[W,H]=comic.format==='l'?[1123,794]:[794,1123];cvW=W*RES;cvH=H*RES;}
 function createComic({title,mode,format,layout}){comic={id:uid(),title:title||'Mein Comic',mode,format,created:Date.now(),updated:Date.now(),pages:[],plan:{},layerVis:{sketch:true,ink:true,color:true},layerOp:{sketch:.55,ink:1,color:1}};setFormat();comic.pages.push(newPage(layout));return comic;}
-function migrate(c){c.plan=c.plan||{};c.layerVis=c.layerVis||{sketch:true,ink:true,color:true};c.layerOp=c.layerOp||{sketch:.55,ink:1,color:1};c.mode=c.mode||'pro';c.format=c.format||'p';
+function migrate(c){c.plan=c.plan||{};c.layerVis=c.layerVis||{sketch:true,ink:true,color:true};c.layerOp=c.layerOp||{sketch:.55,ink:1,color:1};c.mode=c.mode||'pro';c.format=c.format||'p';c.layouts=Array.isArray(c.layouts)?c.layouts:[];
   for(const p of c.pages){p.script=p.script||[];p.layers=p.layers||{};p.elements=p.elements||[];p.bgPat=p.bgPat||'none';}return c;}
 
 // ---------- Speicher (IndexedDB) ----------
@@ -975,7 +1010,9 @@ const panelEl=$('#panel');
 const sw=(act,cur,cols)=>`<div class="sw-row">${cols.map(c=>`<button class="sw${c===cur?' on':''}" style="--c:${c}" data-act="${act}" data-arg="${c}" title="${c}"></button>`).join('')}${comic.mode==='pro'?`<input type="color" class="cpick" data-colact="${act}" value="${/^#[0-9a-f]{6}$/i.test(cur)?cur:'#000000'}" title="Eigene Farbe">`:''}</div>`;
 const rng_=(lbl,attr,v,min,max,step=1,fmt=x=>x)=>`<label class="row"><span>${lbl}</span><input type="range" ${attr} min="${min}" max="${max}" step="${step}" value="${v}"><output>${fmt(v)}</output></label>`;
 const tip=html=>`<div class="tip">${html}</div>`;
-function layoutThumb(L,Wd,Hd,on,act='layout'){const ps=computePanels(L,Wd,Hd,Wd*.06,Wd*.045);return `<button class="lay${on?' on':''}" data-act="${act}" data-arg="${L.id}" title="${L.polys.length?L.polys.length+' Bilder':'Leere Seite'}"><svg viewBox="0 0 ${Wd} ${Hd}"><rect width="${Wd}" height="${Hd}" fill="#fff"/>${ps.map(p=>`<path d="${polyD(p)}" fill="#eef2fb" stroke="#231c33" stroke-width="${Wd*.02}"/>`).join('')}${L.id==='blank'?`<text x="${Wd/2}" y="${Hd/2}" text-anchor="middle" dominant-baseline="central" font-size="${Wd*.17}" font-family="Fredoka,sans-serif" fill="#9a93a8">leer</text>`:''}</svg></button>`;}
+function myLayoutsHTML(Wd,Hd,cur,act,from,withComic){return myLayoutList(withComic).map(l=>`<div class="lay-wrap">${layoutThumb(l,Wd,Hd,cur===l.id,act)}<button class="lay-del" data-act="layoutDel" data-arg="${l.id}" title="Vorlage «${esc(l.name||'')}» löschen">${icon('x',12)}</button><div class="lename">${esc(l.name||'')}</div></div>`).join('')+
+  `<button class="lay new" data-act="layoutNew" data-arg="${from}" title="Eigene Aufteilung machen">${icon('cut',22)}<span>Selber<br>aufteilen</span></button>`;}
+function layoutThumb(L,Wd,Hd,on,act='layout'){const ps=computePanels(L,Wd,Hd,Wd*.06,Wd*.045);return `<button class="lay${on?' on':''}" data-act="${act}" data-arg="${L.id}" title="${esc(L.name?L.name+' · '+L.polys.length+' Bilder':L.polys.length?L.polys.length+' Bilder':'Leere Seite')}"><svg viewBox="0 0 ${Wd} ${Hd}"><rect width="${Wd}" height="${Hd}" fill="#fff"/>${ps.map(p=>`<path d="${polyD(p)}" fill="#eef2fb" stroke="#231c33" stroke-width="${Wd*.02}"/>`).join('')}${L.id==='blank'?`<text x="${Wd/2}" y="${Hd/2}" text-anchor="middle" dominant-baseline="central" font-size="${Wd*.17}" font-family="Fredoka,sans-serif" fill="#9a93a8">leer</text>`:''}</svg></button>`;}
 function balloonIcon(t){const el={id:'icon-'+t,type:t,w:52,h:t==='caption'?26:34,tail:EL_TYPES[t].tail?{x:-13,y:t==='thought'?30:27}:null,tailCurve:.3,sw:1.6,fill:t==='caption'?'#fff6d6':'#fff',stroke:'#231c33'};
   return `<svg width="62" height="46" viewBox="-5 -4 62 46">${balloonSVG(el).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg>`;}
 function renderPanel(){if(!comic)return;const st=panelEl.scrollTop;let h='';
@@ -985,6 +1022,7 @@ function panelSeiten(){const pg=page(),easy=comic.mode==='easy',pn=pg.panels[sel
   const lays=LAYOUTS.filter(l=>!easy||EASY_LAYOUTS.includes(l.id));
   let h=tip(easy?'Wähle, wie viele <b>Bilder</b> die Seite haben soll. Tippe dann ein Bild an, um ein <b>Foto</b> oder eine <b>Farbe</b> einzufügen.':'Wähle ein <b>Layout</b>. Klicke ein Bildfenster an für Foto, Farbe oder Muster. Mit den <b>blauen Punkten</b> lassen sich Ecken verschieben.');
   h+=`<div class="sec"><h3>Seitenaufteilung</h3><div class="layouts">${lays.map(l=>layoutThumb(l,W/10,H/10,pg.layout===l.id)).join('')}</div>${pg.layout==='custom'?'<p class="hint">Eigene Aufteilung. Ein Layout anklicken setzt sie zurück.</p>':''}</div>`;
+  h+=`<div class="sec"><h3>Eigene Aufteilungen</h3><div class="layouts mylays">${myLayoutsHTML(W/10,H/10,pg.layout,'layout','page',true)}</div><p class="hint">Mit der <b>Schere</b> teilt ihr die Seite selber in Bildfenster auf. Die Vorlage wird gespeichert.</p></div>`;
   if(cropIdx>=0&&pg.panels[cropIdx]&&pg.panels[cropIdx].img){const ci=pg.panels[cropIdx].img;
     return tip('<b>Foto anpassen:</b> Ziehe das Foto an die richtige Stelle, ziehe an den <b>Ecken</b> für grösser/kleiner (oder Mausrad). Der <b>blasse Teil</b> liegt ausserhalb des Bildfensters und ist im Comic nicht zu sehen.')+
     `<div class="sec sel"><h3>Foto anpassen · Bild ${cropIdx+1}</h3>`+rng_('Grösse','data-pn="zoom"',ci.zoom||1,.2,6,.01,v=>Math.round(v*100)+'%')+
@@ -1105,6 +1143,20 @@ const ACT={
   layout:a=>{const pg=page();pushState();applyLayout(pg,a);selPanel=-1;
     for(const l of pg.script)if(+l.panel>pg.panels.length)l.panel=pg.panels.length||1;renderAll();touch();},
   goPage:a=>{if(+a!==pi)goPage(+a);},
+  layoutNew:a=>{if(a==='page')stopEditing&&stopEditing();openLayoutEditor(a);},
+  layoutDel:(a,b)=>{const L=myLayoutList(true).find(l=>l.id===a);if(!L)return;
+    if(!confirm(`Die eigene Aufteilung «${L.name||'ohne Namen'}» löschen? Seiten, die sie schon verwenden, bleiben, wie sie sind.`))return;
+    saveUserLayouts(userLayouts().filter(l=>l.id!==a));
+    let kept=false;if(comic&&comic.layouts){if(comic.pages.some(p=>p.layout===a))kept=true;else comic.layouts=comic.layouts.filter(l=>l.id!==a);}
+    if(nc.layout===a)nc.layout='l6';
+    if(b&&b.closest('#modal'))renderStart();else{renderPanel();touch();}
+    toast(kept?'Vorlage gelöscht. In diesem Comic bleibt sie, weil eine Seite sie verwendet.':'Vorlage gelöscht.');},
+  leTool:a=>{LE.tool=a;renderLE();},
+  leUndo:()=>{if(!LE.hist.length)return;LE.polys=LE.hist.pop();renderLE();},
+  leReset:()=>{if(LE.polys.length<2)return;LE.hist.push(LE.polys);LE.polys=[FULL_POLY()];renderLE();},
+  leFromPage:()=>{const L=comic&&getLayout(page().layout);if(!L||!L.polys.length)return;LE.hist.push(LE.polys);LE.polys=deepClone(L.polys);renderLE();},
+  leSave:()=>leSave(),
+  leCancel:()=>{const f=LE&&LE.from;LE=null;if(f==='start')renderStart();else closeModal();},
   addPage:()=>{flushLayers();comic.pages.splice(pi+1,0,newPage(page().layout==='custom'?'l6':page().layout));goPage(pi+1);touch();},
   dupPage:()=>{flushLayers();const c=deepClone(page());c.id=uid();c.elements.forEach(e=>{e.id=uid();e.scriptId=null;});c.script.forEach(l=>{l.id=uid();l.elId=null;});comic.pages.splice(pi+1,0,c);goPage(pi+1);touch();toast('Seite kopiert');},
   delPage:()=>{if(comic.pages.length<2){toast('Ein Comic braucht mindestens eine Seite.');return;}if(!confirm(`Seite ${pi+1} wirklich löschen?`))return;layersDirty.clear();canvasPageId=null;thumbs.delete(page().id);comic.pages.splice(pi,1);pi=Math.min(pi,comic.pages.length-1);goPage(pi);touch();},
@@ -1159,8 +1211,77 @@ const ACT={
   rdPrev:()=>{if($('.reader'))showReader(rdIdx-1);},rdNext:()=>{if($('.reader'))showReader(rdIdx+1);},
 };
 async function openComicData(d){thumbs.clear();comic=d;await startComic();}
-async function startComic(){setFormat();buildPage();pi=0;selId=null;selPanel=-1;hist.undo=[];hist.redo=[];tab='seiten';layersDirty.clear();
+async function startComic(){setFormat();syncComicLayouts();buildPage();pi=0;selId=null;selPanel=-1;hist.undo=[];hist.redo=[];tab='seiten';layersDirty.clear();
   $('#title').value=comic.title;renderSteps();setTab('seiten');closeModal();await loadLayers();setScale();renderAll();renderPages();touch();}
+
+// ---------- Werkzeug: eigene Seitenaufteilung ----------
+// Die Seite wird wie mit einer Schere zerschnitten. Gespeichert werden Bruchteile (0..1) des Inhaltsbereichs,
+// darum passt die Vorlage zu Hoch- und Querformat sowie zu jedem Rand und Abstand.
+const FULL_POLY=()=>[[0,0],[1,0],[1,1],[0,1]];
+let LE=null;
+function leGeo(){const [Wd,Hd]=LE.from==='start'?(nc.format==='l'?[1123,794]:[794,1123]):[W,H];
+  const pg=LE.from==='page'&&comic?page():null;return {Wd,Hd,m:pg?pg.margin:28,g:pg?pg.gutter:14};}
+function openLayoutEditor(from){LE={from,polys:[FULL_POLY()],hist:[],tool:'cut',name:'',drag:null};renderLE();}
+function renderLE(){const m=$('#modal');const old=$('#leName');if(old)LE.name=old.value;const {Wd,Hd}=leGeo();
+  const canPage=LE.from==='page'&&comic&&(getLayout(page().layout)||{polys:[]}).polys.length>0;
+  m.classList.remove('hidden');
+  m.innerHTML=`<div class="card le-card"><button class="x" data-act="leCancel" title="Abbrechen">${icon('x',18)}</button>
+  <h2 style="margin:0">Eigene Seitenaufteilung</h2>
+  <div class="le ${LE.tool}${Wd>Hd?' landscape':''}"><div class="lestage"><svg id="leSvg" viewBox="0 0 ${Wd} ${Hd}"></svg></div>
+  <div class="leside">
+    ${tip(LE.tool==='cut'?'<b>Schneiden:</b> Ziehe eine Linie quer durch ein Bildfenster. Es wird an dieser Linie geteilt. Fast gerade Linien werden automatisch gerade.':'<b>Fenster löschen:</b> Klicke ein Bildfenster an, um es zu entfernen. Dort bleibt dann weisse Fläche.')}
+    <div class="grid2"><button class="tbtn${LE.tool==='cut'?' on':''}" data-act="leTool" data-arg="cut">${icon('cut',22)}Schneiden</button><button class="tbtn${LE.tool==='del'?' on':''}" data-act="leTool" data-arg="del">${icon('trash',22)}Fenster löschen</button></div>
+    <div class="btnrow"><button class="btn sm" data-act="leUndo"${LE.hist.length?'':' disabled'}>${icon('undo',16)}Rückgängig</button><button class="btn sm" data-act="leReset"${LE.polys.length>1?'':' disabled'}>${icon('plus',16)}Neu beginnen</button></div>
+    ${canPage?`<button class="btn sm full" style="margin-top:6px;justify-content:center" data-act="leFromPage">${icon('copy',16)}Aufteilung dieser Seite übernehmen</button>`:''}
+    <p class="lecount" id="leCount">${LE.polys.length} ${LE.polys.length===1?'Bildfenster':'Bildfenster'}</p>
+    <label class="lbl" for="leName" style="display:block">Name der Vorlage</label><input id="leName" class="in" maxlength="30" placeholder="z.B. Meine Actionseite" value="${esc(LE.name)}">
+    <button class="btn pri big full" style="margin-top:14px;justify-content:center" data-act="leSave">${icon('save',18)}Speichern und verwenden</button>
+    <button class="btn full" style="margin-top:8px;justify-content:center" data-act="leCancel">Abbrechen</button>
+  </div></div></div>`;
+  leDraw();leBind();}
+function leDraw(line){const svg=$('#leSvg');if(!svg)return;const {Wd,Hd,m,g}=leGeo();
+  const ps=computePanels({polys:LE.polys},Wd,Hd,m,g);
+  svg.innerHTML=`<rect width="${Wd}" height="${Hd}" fill="#fff"/>`+ps.map((p,i)=>{const b=bbox(p);return `<path class="lep" data-i="${i}" d="${polyD(p)}"/><text class="lenum" x="${(b.x+b.w/2).toFixed(1)}" y="${(b.y+b.h/2).toFixed(1)}">${i+1}</text>`;}).join('')+
+    (line?`<line id="leLine" x1="${line[0][0]}" y1="${line[0][1]}" x2="${line[1][0]}" y2="${line[1][1]}"/>`:'');}
+function lePt(e){const svg=$('#leSvg');const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+  // viewBox wird mit "meet" eingepasst
+  const s=Math.min(r.width/vb.width,r.height/vb.height),ox=r.left+(r.width-vb.width*s)/2,oy=r.top+(r.height-vb.height*s)/2;
+  return [(e.clientX-ox)/s,(e.clientY-oy)/s];}
+function leSnap(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.tan(7*Math.PI/180);
+  if(Math.abs(dy)<=t*Math.abs(dx))return [b[0],a[1]];if(Math.abs(dx)<=t*Math.abs(dy))return [a[0],b[1]];return b;}
+function leBind(){const svg=$('#leSvg');if(!svg)return;
+  svg.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();const p=lePt(e);
+    if(LE.tool==='del'){const {Wd,Hd,m}=leGeo();const f=[(p[0]-m)/(Wd-2*m),(p[1]-m)/(Hd-2*m)];
+      const i=LE.polys.findIndex(q=>pip(f[0],f[1],q));if(i<0)return;LE.hist.push(LE.polys);LE.polys=LE.polys.filter((_,k)=>k!==i);renderLE();return;}
+    svg.setPointerCapture(e.pointerId);LE.drag={a:p,b:p};});
+  svg.addEventListener('pointermove',e=>{if(!LE||!LE.drag)return;LE.drag.b=leSnap(LE.drag.a,lePt(e));leDraw([LE.drag.a,LE.drag.b]);});
+  const end=e=>{if(!LE||!LE.drag)return;const {a,b}=LE.drag;LE.drag=null;
+    if(Math.hypot(b[0]-a[0],b[1]-a[1])<18){leDraw();toast('Ziehe eine Linie quer durch ein Bildfenster.');return;}
+    const r=leCut(a,b);if(r==='max')toast('Mehr als 24 Bildfenster gehen nicht.');else if(!r)toast('Die Linie muss durch ein Bildfenster gehen.');renderLE();};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',()=>{if(LE){LE.drag=null;leDraw();}});}
+function leClean(poly){const r=v=>Math.round(v*1e4)/1e4,out=[];
+  for(const q of poly){const pt=[r(q[0]),r(q[1])];const l=out[out.length-1];if(!l||l[0]!==pt[0]||l[1]!==pt[1])out.push(pt);}
+  while(out.length>1&&out[0][0]===out[out.length-1][0]&&out[0][1]===out[out.length-1][1])out.pop();return out;}
+function leCut(a,b){const {Wd,Hd,m}=leGeo();const cw=Wd-2*m,ch=Hd-2*m;
+  const A=[(a[0]-m)/cw,(a[1]-m)/ch],B=[(b[0]-m)/cw,(b[1]-m)/ch];
+  const f=p=>(B[0]-A[0])*(p[1]-A[1])-(B[1]-A[1])*(p[0]-A[0]);
+  const out=[];let cut=0;
+  for(const poly of LE.polys){let hit=false;for(let k=0;k<=40&&!hit;k++){const t=k/40;hit=pip(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,poly);}
+    if(hit){const p1=leClean(clipHalf(poly,f)),p2=leClean(clipHalf(poly,p=>-f(p)));
+      if(p1.length>=3&&p2.length>=3&&Math.abs(area(p1))>.002&&Math.abs(area(p2))>.002){out.push(p1,p2);cut++;continue;}}
+    out.push(poly);}
+  if(!cut)return false;if(out.length>24)return 'max';
+  // Lesereihenfolge: von oben nach unten, dann von links nach rechts
+  const c=q=>{const b=bbox(q);return [b.x+b.w/2,b.y];};
+  out.sort((p,q)=>{const P=c(p),Q=c(q);return Math.abs(P[1]-Q[1])>.04?P[1]-Q[1]:P[0]-Q[0];});
+  LE.hist.push(LE.polys);LE.polys=out;return true;}
+function leSave(){const nm=($('#leName')||{}).value||'';const list=userLayouts();
+  const L={id:'my'+uid(),name:(nm.trim()||'Eigene Aufteilung '+(list.length+1)).slice(0,30),polys:deepClone(LE.polys),created:Date.now()};
+  list.push(L);if(!saveUserLayouts(list))return;const from=LE.from;LE=null;
+  if(from==='start'){nc.layout=L.id;renderStart();}
+  else{const pg=page();pushState();applyLayout(pg,L.id);selPanel=-1;for(const l of pg.script)if(+l.panel>pg.panels.length)l.panel=pg.panels.length||1;
+    closeModal();renderAll();touch();}
+  toast(`Vorlage «${L.name}» gespeichert.`);}
 
 // ---------- Globale Ereignisse ----------
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.closest('#page'))return;if(b.tagName==='INPUT')return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.arg,b,e);}});
@@ -1274,6 +1395,7 @@ function closeModal(){$('#modal').classList.add('hidden');$('#modal').innerHTML=
 const logoSVG=id=>LOGO.replace(/\{ID\}/g,id);
 async function showStart(){if(comic){stopEditing();commitFloat();await save();}renderStart();}
 async function renderStart(){const m=$('#modal');m.classList.remove('hidden');let list=[];try{list=(await idb.all())||[];}catch(e){}list.sort((a,b)=>b.updated-a.updated);
+  if(isMyLayout(nc.layout)&&!userLayouts().some(l=>l.id===nc.layout))nc.layout='l6';
   const LW=nc.format==='l'?84:60,LH=nc.format==='l'?60:84;const lays=LAYOUTS.filter(l=>EASY_LAYOUTS.includes(l.id)||['l4b','l6b','act4','s3','cover'].includes(l.id));
   const ch=(window.APP&&APP.changes)||[];
   m.innerHTML=`<div class="card">${comic?`<button class="x" data-act="closeModal" title="Schliessen">${icon('x',18)}</button>`:''}
@@ -1286,6 +1408,7 @@ async function renderStart(){const m=$('#modal');m.classList.remove('hidden');le
       <button class="mc${nc.mode==='pro'?' on':''}" data-act="ncMode" data-arg="pro"><b>Profi</b><small>Drehbuch, Skizze, Ebenen, Pinsel, Formen und Filter.</small></button></div>
     <div class="lbl">Format</div><div class="fmt"><button class="btn${nc.format==='p'?' on':''}" data-act="ncFmt" data-arg="p">Hochformat</button><button class="btn${nc.format==='l'?' on':''}" data-act="ncFmt" data-arg="l">Querformat</button></div>
     <div class="lbl">Erste Seite</div><div class="layouts" style="grid-template-columns:repeat(7,1fr)">${lays.map(l=>layoutThumb(l,LW,LH,nc.layout===l.id,'ncLayout')).join('')}</div>
+    <div class="lbl">Eigene Aufteilungen</div><div class="layouts mylays" style="grid-template-columns:repeat(7,1fr)">${myLayoutsHTML(LW,LH,nc.layout,'ncLayout','start',false)}</div>
     <button class="btn pri big" style="width:100%;margin-top:16px" data-act="ncCreate">Comic erstellen</button></div>
   <div class="sec"><h3>Comics auf diesem Computer</h3>${list.length?`<div class="lib">${list.map(c=>`<div class="libc"><img src="${c.thumb||''}" alt=""><b title="${esc(c.title)}">${esc(c.title)}</b><small>${new Date(c.updated).toLocaleDateString('de-CH')} · ${c.data.pages.length} S.</small><div><button data-act="openComic" data-arg="${c.id}">Öffnen</button><button data-act="delComic" data-arg="${c.id}" title="Löschen">${icon('trash',16)}</button></div></div>`).join('')}</div>`:`<div class="empty">Noch keine Comics. Erstellt links einen neuen!</div>`}
     <button class="btn full" style="margin-top:14px;justify-content:center" data-act="openFile">${icon('open',18)}Comic-Datei öffnen</button>
@@ -1322,6 +1445,16 @@ const HELP=[
  ['.pgfoot [data-act=dupPage]','Seite kopieren','Macht eine Kopie dieser Seite gleich dahinter.'],['.pgfoot [data-act=delPage]','Seite löschen','Löscht diese Seite (mit Rückfrage).'],
  ['.pg','Seite','Klicken öffnet diese Seite.'],['[data-act=addPage]','Neue Seite','Fügt nach der aktuellen Seite eine neue Seite mit derselben Aufteilung ein.'],
  ['.layouts [data-act=layout]','Seitenaufteilung','Teilt die Seite in Bildfenster auf. Fotos und Farben bleiben erhalten.'],
+ ['[data-act=layoutNew]','Selber aufteilen','Öffnet die Schere: Zieht Linien durch die Seite und macht so eure eigene Aufteilung. Sie wird als Vorlage gespeichert.'],
+ ['[data-act=layoutDel]','Vorlage löschen','Löscht diese eigene Aufteilung aus der Liste. Seiten, die sie schon verwenden, bleiben, wie sie sind.'],
+ ['#leSvg','Seite zerschneiden','Mit «Schneiden» eine Linie quer durch ein Bildfenster ziehen. Mit «Fenster löschen» ein Bildfenster anklicken.'],
+ ['[data-act=leTool][data-arg=cut]','Schneiden','Linie ziehen, um ein Bildfenster zu teilen. Fast waagrechte oder senkrechte Linien werden gerade.'],
+ ['[data-act=leTool][data-arg=del]','Fenster löschen','Ein Bildfenster anklicken, um es zu entfernen.'],
+ ['[data-act=leUndo]','Rückgängig','Macht den letzten Schnitt rückgängig.'],
+ ['[data-act=leReset]','Neu beginnen','Fängt wieder mit einem einzigen grossen Bildfenster an.'],
+ ['[data-act=leFromPage]','Aufteilung übernehmen','Beginnt mit der Aufteilung der aktuellen Seite und schneidet dort weiter.'],
+ ['#leName','Name der Vorlage','So heisst eure Aufteilung in der Liste «Eigene Aufteilungen».'],
+ ['[data-act=leSave]','Speichern und verwenden','Speichert die Aufteilung als Vorlage im Browser und in der Comic-Datei und wendet sie gleich an.'],
  ['[data-act=pnFill]','Hintergrundfarbe','Färbt das ausgewählte Bildfenster ein.'],
  ['[data-act=pnPat][data-arg=none]','Kein Muster','Entfernt das Muster aus dem Bildfenster.'],
  ['[data-act=pnPat][data-arg=speed]','Action-Linien','Linien, die zur Mitte zeigen – für spannende Momente.'],

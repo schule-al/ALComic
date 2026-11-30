@@ -2,6 +2,11 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Dieselbe Liste steht in der App auf der Startseite unter «Was ist neu?».
 
+## Alpha 0.7
+- Neu: «Selber aufteilen» – die Seite wie mit einer Schere selber in Bildfenster zerschneiden: Linie quer durch ein Fenster ziehen (fast gerade Linien rasten waagrecht oder senkrecht ein, schräge gehen auch), Fenster löschen, Rückgängig, Neu beginnen oder bei der Aufteilung der aktuellen Seite weitermachen.
+- Neu: Eigene Aufteilungen werden mit Namen als Vorlage gespeichert und stehen unter «Eigene Aufteilungen» bereit – beim Bearbeiten (Einfach und Profi) und auf der Startseite für neue Comics, im Hoch- und Querformat.
+- Neu: Die Vorlagen bleiben im Browser gespeichert und reisen in der Comic-Datei mit. Wer einen Comic auf einem anderen Computer öffnet, hat seine Vorlagen dort auch.
+
 ## Alpha 0.6
 - Neu: Eigene, gezeichnete Sticker statt Emojis – 23 im Comic-Stil (Gesichter, Herz, Stern, Idee, Blitz, Knall, Wetter …) und 16 im Manga-Stil (Wutader, Schweisstropfen, Erröten, Glitzer, Aufprall, Düster, Schlafblase, Chibi-Gesichter …). Umschalten mit «Comic» und «Manga».
 - Neu: Sticker wechseln: Sticker auswählen und einen anderen anklicken – Grösse und Platz bleiben (auch per Rechtsklick).

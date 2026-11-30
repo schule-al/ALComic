@@ -20,7 +20,7 @@ Comics werden automatisch im Browser gespeichert. Am Ende der Lektion als Datei 
 
 ## Was die App kann
 - **Zwei Modi:** *Einfach* (4 Schritte, grosse Knöpfe – auch für Jüngere) und *Profi* (7 Schritte, alle Werkzeuge). Jederzeit umschaltbar.
-- **Seiten:** 20 Seitenaufteilungen (1–9 Bilder, Streifen, schräge Action-Layouts), Fenster teilen und Ecken verschieben, Fotos mit Comic-Filtern (Comic, Pop-Art, Raster, Retro …) und **«Foto anpassen»** (ganzes Foto sichtbar, Teil ausserhalb des Fensters blass, verschieben, skalieren, einrasten), Hintergründe (Action-Linien, Strahlen, Tempo-Linien, Raster, Verlauf).
+- **Seiten:** 20 Seitenaufteilungen (1–9 Bilder, Streifen, schräge Action-Layouts), Fenster teilen und Ecken verschieben, **«Selber aufteilen»** (Seite mit der Schere zerschneiden und als eigene Vorlage speichern), Fotos mit Comic-Filtern (Comic, Pop-Art, Raster, Retro …) und **«Foto anpassen»** (ganzes Foto sichtbar, Teil ausserhalb des Fensters blass, verschieben, skalieren, einrasten), Hintergründe (Action-Linien, Strahlen, Tempo-Linien, Raster, Verlauf).
 - **Drehbuch:** Story-Plan (Wer? Wo? Problem? Ende?) und Zeilen pro Bild, per Ziehen oder «Alles verteilen» auf die Seite.
 - **Sprechblasen:** Sprechen, Denken, Rufen, Flüstern, Eckig, Funk, Erzähler – Zeiger zur Figur, 6 Schriften, wachsen bei langem Text mit. Geräusche und Titel in 3D-Schrift mit **eigenem Wort**, gezeichnete Sticker im Comic- und Manga-Stil, eigene Bilder mit «Hintergrund entfernen».
 - **Zeichnen:** Ebenen Skizze / Linien / Farbe, Bleistift, Filzstift, Tusche, Pinsel, Spray, Radierer, Farbeimer, «Im Bildfenster bleiben». Linie, Rechteck, Kreis und Pfeil bleiben bearbeitbare Objekte.
@@ -42,6 +42,7 @@ Der gemeinsame Code liegt in `src/app.html`. Die Varianten unterscheiden sich nu
 python3 build.py          # baut dist/<Variante>.html, prüft gleichen Code; Version aus CHANGELOG.md
 python3 tests/smoke.py    # Funktionstest (headless Chrome, Playwright)
 python3 tests/menu.py     # Rechtsklick-Menüs, Kopieren/Einfügen, Entf/Rücktaste
+python3 tests/layout.py   # «Selber aufteilen»: schneiden, Vorlage speichern und wiederfinden
 python3 tests/screens.py  # Bildschirmgrössen; mit --bilder neue Bildschirmfotos für docs/bilder
 ```
 Mehr: [docs/code-aufbau.md](docs/code-aufbau.md) · Stand und offene Punkte: [docs/versionen.md](docs/versionen.md) · Veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md)

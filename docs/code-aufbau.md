@@ -21,6 +21,7 @@ Stand: Alpha 0.2 · Code in `src/app.html`, Marken in `brands/`, fertige Datei i
 | Bereich | Inhalt |
 |---|---|
 | Layouts | Seitenaufteilungen als Anteile; `computePanels` rechnet Rand und Abstand ein (auch schräge Fenster) |
+| Eigene Aufteilungen | Werkzeug «Selber aufteilen» (`openLayoutEditor`, `leCut` mit `clipHalf`). Vorlagen `{id:'my…',name,polys}` in `localStorage` (`alcomic.layouts`) und in `comic.layouts`; `getLayout` sucht in beiden, `syncComicLayouts` übernimmt Vorlagen aus geöffneten Dateien |
 | Sprechblasen-Formen | `shapeParts`: Ellipse, Wolke, Zacken, Funk, Eckig, Kasten + Zeiger |
 | Elemente | `newElement`, Ziehen/Grösse/Drehen/Zeiger in `elDown`; Typen: Blasen, `sfx`, `sticker`, `image`, `shape` |
 | Zeichnen | `startDraw`/`addPt`/`endStroke`, Farbeimer `bucketFill`, Formen → `makeShape` |
