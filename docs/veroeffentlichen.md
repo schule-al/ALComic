@@ -14,7 +14,7 @@ Mit einem kostenlosen GitHub-Konto funktioniert GitHub Pages nur bei **öffentli
 ## Wenn wir veröffentlichen (ca. 5 Minuten)
 1. GitHub → Repository → **Settings → General → Danger Zone → Change visibility → Make public**.
 2. **Settings → Pages**: Source «Deploy from a branch», Branch `main`, Ordner `/ (root)`, *Save*.
-3. 1–2 Minuten warten, dann https://mrprimeminister6.github.io/ALComic/ öffnen und testen.
+3. 1–2 Minuten warten, dann https://schule-al.github.io/ALComic/ öffnen und testen.
 
 ## Gut zu wissen
 - Sichtbar wird **alles** im Repository, auch alte Versionen und die Commit-Absender.

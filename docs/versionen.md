@@ -22,7 +22,7 @@ Es gibt **einen gemeinsamen Programmcode**. Die AL-Version ist nur ein **Skin**:
 Comic-Dateien (.alcomic) lassen sich in beiden Varianten öffnen.
 
 ## GitHub
-- Repository: `mrprimeminister6/ALComic` (privat), seit Alpha 0.2 mit Code, fertiger Datei, Changelog und Doku.
+- Repository: `schule-al/ALComic` (privat), seit Alpha 0.2 mit Code, fertiger Datei, Changelog und Doku.
 - Jede neue Version wird dort hochgeladen (Code in `src/`, fertige Datei in `dist/`, Changelog, diese Übersicht).
 - Startseite für GitHub Pages ist bereit (`index.html`). Online erst, wenn das Repository öffentlich ist. Schritte: `docs/veroeffentlichen.md`.
 

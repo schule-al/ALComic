@@ -52,8 +52,8 @@ Sobald das Repository öffentlich und GitHub Pages eingeschaltet ist:
 
 | Für wen | Adresse |
 |---|---|
-| Startseite (Lehrpersonen, Eltern) | https://mrprimeminister6.github.io/ALComic/ |
-| Direkt zur App | https://mrprimeminister6.github.io/ALComic/dist/ALComic.html |
+| Startseite (Lehrpersonen, Eltern) | https://schule-al.github.io/ALComic/ |
+| Direkt zur App | https://schule-al.github.io/ALComic/dist/ALComic.html |
 
 ## Lizenz
 **Frei nutzbar für Schulen:** [CC BY-NC 4.0](LICENSE). Name und Logo des Schulhauses Altstetterstrasse sind ausgenommen.
