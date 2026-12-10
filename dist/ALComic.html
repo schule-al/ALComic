@@ -89,6 +89,22 @@ aside.pages{border-right:1px solid var(--line);background:var(--panel);overflow-
 #page.m-draw{cursor:crosshair}
 #page.m-draw .elements,#page.m-draw .floats,#page.m-panel .elements,#page.m-view .elements{pointer-events:none}
 #page.m-panel .elements{opacity:.55}
+#page .dolls{width:100%;height:100%;pointer-events:none}
+#page .dolls>div{position:absolute}
+#page .dolls svg{display:block;overflow:visible}
+.de-card{width:min(1080px,97vw)}
+.de{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start;margin-top:10px}
+.destage{background:#f3ede2;border-radius:16px;padding:10px;display:grid;gap:8px}
+#deSvg{display:block;width:100%;height:min(64vh,640px);background:#fff;border-radius:10px;touch-action:none;cursor:grab;user-select:none}
+#deSvg [data-j]{cursor:pointer}
+.deview{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.deview span{font-size:13px;font-weight:600;color:var(--soft);margin-right:4px}
+.debodies{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.deposes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.debtn{display:grid;justify-items:center;gap:1px;padding:4px 2px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;font-size:10.5px;font-weight:600;color:var(--ink);line-height:1.1}
+.debtn:hover{border-color:var(--blue)}.debtn.on{border-color:var(--blue);background:#e3edff}
+.debtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.delook{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid;margin-right:2px}
+.deside{display:flex;flex-direction:column;height:calc(min(64vh,640px) + 66px);min-height:0}.descroll{flex:1;overflow:auto;padding-right:6px;min-height:0}.defoot{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line2);margin-top:8px}.defoot .btn{flex:1;justify-content:center;margin:0}
+@media (max-width:820px){.de{grid-template-columns:1fr}#deSvg{height:50vh}.deside{height:auto}}
 #page .floats{width:100%;height:100%;pointer-events:none}
 .marquee{position:absolute;border:calc(var(--u)*1.5) dashed var(--blue);background:rgba(47,111,223,.08);pointer-events:none}
 .float{position:absolute;pointer-events:auto;cursor:move;outline:calc(var(--u)*2) dashed var(--blue);outline-offset:calc(var(--u)*2)}
@@ -327,7 +343,7 @@ body.helpmode :is(#helpBtn,[data-act=tab],[data-act=goPage],[data-act=closeModal
 </head>
 <body class="easy">
 <!-- BRAND:START (wird von build.py ersetzt) --><script>window.BRAND={"id": "al", "name": "ALComic", "themes": ["standard"], "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\"><circle cx=\"125\" cy=\"125\" r=\"118\" fill=\"#1f4fa6\"/><path d=\"M125 44c-52 0-92 32-92 74 0 26 15 48 39 61l-14 36 40-27c9 2 18 4 27 4 52 0 92-33 92-74s-40-74-92-74z\" fill=\"#fff\" stroke=\"#111318\" stroke-width=\"9\" stroke-linejoin=\"round\"/><clipPath id=\"{ID}\"><path d=\"M125 53c-47 0-83 29-83 65s36 65 83 65 83-29 83-65-36-65-83-65z\"/><\/clipPath><g clip-path=\"url(#{ID})\"><svg x=\"72\" y=\"58\" width=\"112\" height=\"110\" viewBox=\"0 0 220 215\"> <g fill=\"#1f4fa6\"> <path d=\"M8 101H46V123H10Z\"/><path d=\"M210 103L160 161L170 167L211 120Z\"/> <path d=\"M98 166H152L162 180H78L90 172Z\"/><path d=\"M107 182a13 13 0 0 1 26 0Z\"/> <\/g> <g fill=\"none\" stroke=\"#111318\" stroke-width=\"3.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"> <path d=\"M75 20V31M75 31L57 77M75 31L90 75\"/><path d=\"M45 87Q46 77 75 76Q103 77 104 89\"/> <path d=\"M47 87V183M101 90V166\"/><path d=\"M90 75L131 28L208 97\"/><path d=\"M16 145H46\"/> <path d=\"M78 180V206M162 180V197\"/><path d=\"M107 206V182a13 13 0 0 1 26 0V206\"/> <\/g> <g fill=\"#111318\"> <rect x=\"52\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/><rect x=\"66\" y=\"84\" width=\"9\" height=\"12\" rx=\"1\"/><rect x=\"88\" y=\"85\" width=\"6\" height=\"12\" rx=\"1\"/> <rect x=\"52\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/><rect x=\"66\" y=\"110\" width=\"9\" height=\"14\" rx=\"1\"/><rect x=\"88\" y=\"111\" width=\"6\" height=\"14\" rx=\"1\"/> <rect x=\"52\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/><rect x=\"66\" y=\"142\" width=\"9\" height=\"15\" rx=\"1\"/><rect x=\"88\" y=\"143\" width=\"6\" height=\"15\" rx=\"1\"/> <path d=\"M116 80v-6a3.5 3.5 0 0 1 7 0v6z\"/><path d=\"M137 80v-6a3.5 3.5 0 0 1 7 0v6z\"/> <path d=\"M103 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M125 104v-7a5 5 0 0 1 10 0v7z\"/><path d=\"M148 104v-7a5 5 0 0 1 10 0v7z\"/> <rect x=\"103\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"118\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"103\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"125\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/><rect x=\"148\" y=\"148\" width=\"10\" height=\"13\" rx=\"1\"/> <rect x=\"62\" y=\"185\" width=\"10\" height=\"9\" rx=\"1\"/> <\/g> <path stroke=\"#fff\" stroke-width=\"1.2\" d=\"M108 118v13M130 118v13M153 118v13M108 148v13M130 148v13M153 148v13M70.5 84v12M70.5 110v14M70.5 142v15M103 124.5h10M125 124.5h10M148 124.5h10M103 154.5h10M125 154.5h10M148 154.5h10\"/> <\/svg><\/g><\/svg>"};</script><!-- BRAND:END -->
-<!-- VERSION:START --><script>window.APP={"version": "Alpha 0.7", "changes": [{"v": "Alpha 0.7", "items": ["Neu: «Selber aufteilen» – die Seite wie mit einer Schere selber in Bildfenster zerschneiden: Linie quer durch ein Fenster ziehen (fast gerade Linien rasten waagrecht oder senkrecht ein, schräge gehen auch), Fenster löschen, Rückgängig, Neu beginnen oder bei der Aufteilung der aktuellen Seite weitermachen.", "Neu: Eigene Aufteilungen werden mit Namen als Vorlage gespeichert und stehen unter «Eigene Aufteilungen» bereit – beim Bearbeiten (Einfach und Profi) und auf der Startseite für neue Comics, im Hoch- und Querformat.", "Neu: Die Vorlagen bleiben im Browser gespeichert und reisen in der Comic-Datei mit. Wer einen Comic auf einem anderen Computer öffnet, hat seine Vorlagen dort auch."]}, {"v": "Alpha 0.6", "items": ["Neu: Eigene, gezeichnete Sticker statt Emojis – 23 im Comic-Stil (Gesichter, Herz, Stern, Idee, Blitz, Knall, Wetter …) und 16 im Manga-Stil (Wutader, Schweisstropfen, Erröten, Glitzer, Aufprall, Düster, Schlafblase, Chibi-Gesichter …). Umschalten mit «Comic» und «Manga».", "Neu: Sticker wechseln: Sticker auswählen und einen anderen anklicken – Grösse und Platz bleiben (auch per Rechtsklick).", "Geändert: Sticker sehen jetzt auf allen Computern gleich aus und werden scharf gedruckt. Ältere Comics mit Emoji-Stickern lassen sich weiterhin öffnen."]}, {"v": "Alpha 0.5", "items": ["Neu: Rechtsklick-Menü auf der Seite: Auf Bildfenstern (Foto einfügen, Ausschnitt wählen, Foto ersetzen, Foto entfernen, Muster entfernen, Teilen, Löschen), auf Blasen, Formen, Bildern und Stickern (Text schreiben, Eigenschaften, Ausschneiden, Kopieren, Duplizieren, nach vorne/hinten, Löschen), auf leeren Stellen (Hier einfügen, Sprechblase/Erzähler/Geräusch hier) und in der Seitenliste.", "Neu: Kopieren, Ausschneiden und Einfügen von Blasen und Formen (auch Strg+C, Strg+X, Strg+V).", "Neu: Fotos lassen sich mit Entf oder Rücktaste entfernen (Bildfenster auswählen oder in «Foto anpassen»), zusätzlich Knopf «Foto entfernen» beim Anpassen.", "Geändert: Entf und Rücktaste löschen ausgewählte Blasen, Formen und Zeichnungs-Bereiche; alles mit «Rückgängig» wiederherstellbar."]}, {"v": "Alpha 0.4", "items": ["Geändert: Keine Emojis mehr in Knöpfen, Meldungen und im Hilfe-Modus – überall schlichte Symbole oder Text."]}, {"v": "Alpha 0.3", "items": ["Neu: «Foto anpassen»: Nach dem Einfügen eines Fotos sieht man das ganze Foto. Der Teil ausserhalb des Bildfensters erscheint blass – so sieht man genau, was im Comic sichtbar ist.", "Neu: Foto mit der Maus verschieben, an den Ecken grösser oder kleiner ziehen (oder Mausrad). Die Ansicht zoomt automatisch so, dass immer das ganze Foto zu sehen ist.", "Neu: Kanten des Fotos rasten am Fensterrand und in der Mitte ein (abschaltbar). Knöpfe «Fenster füllen» und «Ganzes Foto im Fenster».", "Neu: Doppelklick auf ein Bildfenster fügt ein Foto ein oder öffnet «Foto anpassen». Später wieder über «Ausschnitt wählen»."]}, {"v": "Alpha 0.2", "items": ["Neu: Name «ALComic» und ein ruhigeres, schlichtes Design im Stil der anderen AL-Apps, mit Logo (Schulhaus in der Sprechblase).", "Neu: Hilfe-Modus: Knopf «? Hilfe» unten rechts. Beim Darüberfahren erklärt eine Box, was jeder Knopf, jedes Werkzeug und jeder Bereich macht. Klicken ändert nichts, Esc beendet.", "Neu: Werkzeug «Auswählen» beim Zeichnen und Malen: Formen, Pfeile und Blasen anklicken, verschieben, grösser oder kleiner machen, drehen, Farbe und Dicke ändern.", "Neu: Mit «Auswählen» einen Rahmen um Gezeichnetes ziehen: Der Bereich lässt sich verschieben, vergrössern, verkleinern oder mit Entf löschen.", "Neu: Linie, Rechteck, Kreis und Pfeil bleiben eigene Objekte und können jederzeit wieder bearbeitet werden.", "Neu: Eigenes Wort für Geräusche und Titel, z.B. «PENG!» oder «KRACH!», in allen Schrift-Stilen.", "Geändert: Comics werden als «.alcomic» gespeichert, mit Datum und Uhrzeit im Namen, z.B. «Hamster-Alarm_2026-11-28_14-30.alcomic». Ältere «.comic»-Dateien lassen sich weiterhin öffnen.", "Geändert: Schlichte Symbole statt Emojis bei Werkzeugen und Knöpfen."]}]};</script><!-- VERSION:END -->
+<!-- VERSION:START --><script>window.APP={"version": "Alpha 0.8", "changes": [{"v": "Alpha 0.8", "items": ["Neu: Gliederpuppe (Profi, Schritt «Skizze»): eine 3D-Zeichenpuppe wie die Holzpuppen von Zeichnern. Körperteile anklicken und um ihr Gelenk drehen, die Puppe von allen Seiten anschauen, Gelenke auch mit Reglern genau einstellen.", "Neu: Sechs Figuren für Comic und Manga: Holzpuppe, Comic-Held, Comic-Heldin, Manga/Anime, Chibi und Kind – dazu zehn fertige Posen (Stehen, Gehen, Rennen, Springen, Sitzen, Winken, Zeigen, Kämpfen, Fliegen, Jubeln), Spiegeln und drei Farben.", "Neu: Die Puppe wird aufs Blatt gelegt und liegt unter der Zeichnung auf der Skizzen-Ebene: verschieben, grösser ziehen, drehen, durchsichtiger machen und darüber zeichnen. Doppelklick öffnet sie wieder. Beim Drucken bleibt sie weg, ausser «Skizze mitdrucken» ist an."]}, {"v": "Alpha 0.7", "items": ["Neu: «Selber aufteilen» – die Seite wie mit einer Schere selber in Bildfenster zerschneiden: Linie quer durch ein Fenster ziehen (fast gerade Linien rasten waagrecht oder senkrecht ein, schräge gehen auch), Fenster löschen, Rückgängig, Neu beginnen oder bei der Aufteilung der aktuellen Seite weitermachen.", "Neu: Eigene Aufteilungen werden mit Namen als Vorlage gespeichert und stehen unter «Eigene Aufteilungen» bereit – beim Bearbeiten (Einfach und Profi) und auf der Startseite für neue Comics, im Hoch- und Querformat.", "Neu: Die Vorlagen bleiben im Browser gespeichert und reisen in der Comic-Datei mit. Wer einen Comic auf einem anderen Computer öffnet, hat seine Vorlagen dort auch."]}, {"v": "Alpha 0.6", "items": ["Neu: Eigene, gezeichnete Sticker statt Emojis – 23 im Comic-Stil (Gesichter, Herz, Stern, Idee, Blitz, Knall, Wetter …) und 16 im Manga-Stil (Wutader, Schweisstropfen, Erröten, Glitzer, Aufprall, Düster, Schlafblase, Chibi-Gesichter …). Umschalten mit «Comic» und «Manga».", "Neu: Sticker wechseln: Sticker auswählen und einen anderen anklicken – Grösse und Platz bleiben (auch per Rechtsklick).", "Geändert: Sticker sehen jetzt auf allen Computern gleich aus und werden scharf gedruckt. Ältere Comics mit Emoji-Stickern lassen sich weiterhin öffnen."]}, {"v": "Alpha 0.5", "items": ["Neu: Rechtsklick-Menü auf der Seite: Auf Bildfenstern (Foto einfügen, Ausschnitt wählen, Foto ersetzen, Foto entfernen, Muster entfernen, Teilen, Löschen), auf Blasen, Formen, Bildern und Stickern (Text schreiben, Eigenschaften, Ausschneiden, Kopieren, Duplizieren, nach vorne/hinten, Löschen), auf leeren Stellen (Hier einfügen, Sprechblase/Erzähler/Geräusch hier) und in der Seitenliste.", "Neu: Kopieren, Ausschneiden und Einfügen von Blasen und Formen (auch Strg+C, Strg+X, Strg+V).", "Neu: Fotos lassen sich mit Entf oder Rücktaste entfernen (Bildfenster auswählen oder in «Foto anpassen»), zusätzlich Knopf «Foto entfernen» beim Anpassen.", "Geändert: Entf und Rücktaste löschen ausgewählte Blasen, Formen und Zeichnungs-Bereiche; alles mit «Rückgängig» wiederherstellbar."]}, {"v": "Alpha 0.4", "items": ["Geändert: Keine Emojis mehr in Knöpfen, Meldungen und im Hilfe-Modus – überall schlichte Symbole oder Text."]}, {"v": "Alpha 0.3", "items": ["Neu: «Foto anpassen»: Nach dem Einfügen eines Fotos sieht man das ganze Foto. Der Teil ausserhalb des Bildfensters erscheint blass – so sieht man genau, was im Comic sichtbar ist.", "Neu: Foto mit der Maus verschieben, an den Ecken grösser oder kleiner ziehen (oder Mausrad). Die Ansicht zoomt automatisch so, dass immer das ganze Foto zu sehen ist.", "Neu: Kanten des Fotos rasten am Fensterrand und in der Mitte ein (abschaltbar). Knöpfe «Fenster füllen» und «Ganzes Foto im Fenster».", "Neu: Doppelklick auf ein Bildfenster fügt ein Foto ein oder öffnet «Foto anpassen». Später wieder über «Ausschnitt wählen»."]}]};</script><!-- VERSION:END -->
 <header class="top">
   <button class="brand" data-act="library" title="Meine Comics"><span id="topLogo"></span><b data-brand-name></b></button>
   <input id="title" class="title-in" placeholder="Titel des Comics" maxlength="80">
@@ -401,7 +417,8 @@ const EL_TYPES={
   sfx:{label:'Geräusch',w:230,h:110},
   sticker:{label:'Sticker',w:90,h:90},
   shape:{label:'Form'},
-  image:{label:'Bild'}
+  image:{label:'Bild'},
+  doll:{label:'Gliederpuppe'}
 };
 const BALLOONS=['speech','thought','shout','whisper','box','radio','caption'];
 const EASY_BALLOONS=['speech','thought','shout','caption'];
@@ -618,8 +635,9 @@ function patternD(pn,type,seed){const b=bbox(pn.pts),cx=b.x+b.w/2,cy=b.y+b.h/2,R
 function imgRect(pn){const b=bbox(pn.pts),im=pn.img,base=Math.max(b.w/im.iw,b.h/im.ih),s=base*(im.zoom||1),w=im.iw*s,h=im.ih*s;return{x:b.x+b.w/2-w/2+(im.ox||0),y:b.y+b.h/2-h/2+(im.oy||0),w,h};}
 
 // ---------- Darstellung der Seite ----------
+let dollsEl=null;
 function buildPage(){const pg=$('#page');pg.innerHTML='';pg.style.width=W+'px';pg.style.height=H+'px';
-  underEl=document.createElement('div');underEl.className='under';pg.append(underEl);
+  underEl=document.createElement('div');underEl.className='under';pg.append(underEl);dollsEl=document.createElement('div');dollsEl.className='dolls';pg.append(dollsEl);
   for(const k of['color','ink','sketch']){const c=document.createElement('canvas');c.width=cvW;c.height=cvH;c.className='layer';c.dataset.layer=k;layers[k]=c;pg.append(c);}
   strokeCv=document.createElement('canvas');strokeCv.width=cvW;strokeCv.height=cvH;strokeCv.className='layer';strokeCtx=strokeCv.getContext('2d');pg.append(strokeCv);
   beforeCv=document.createElement('canvas');beforeCv.width=cvW;beforeCv.height=cvH;beforeCv.getContext('2d',{willReadFrequently:true});
@@ -627,7 +645,7 @@ function buildPage(){const pg=$('#page');pg.innerHTML='';pg.style.width=W+'px';p
 let loadToken=0;
 async function loadLayers(){const pg=page(),tok=++loadToken;for(const k of['color','ink','sketch']){const x=layers[k].getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cvW,cvH);}
   canvasPageId=pg.id;for(const k of['color','ink','sketch']){if(!pg.layers[k])continue;try{const img=await loadImg(pg.layers[k]);if(tok!==loadToken)return;layers[k].getContext('2d').drawImage(img,0,0,cvW,cvH);}catch(e){console.error(e);}}}
-function applyLayerVis(){for(const k of['color','ink','sketch']){layers[k].style.display=comic.layerVis[k]?'':'none';layers[k].style.opacity=comic.layerOp[k];}}
+function applyLayerVis(){for(const k of['color','ink','sketch']){layers[k].style.display=comic.layerVis[k]?'':'none';layers[k].style.opacity=comic.layerOp[k];}if(dollsEl)dollsEl.style.display=comic.layerVis.sketch?'':'none';}
 function renderUnder(){if(!comic)return;const pg=page();let defs='',body=`<rect width="${W}" height="${H}" fill="${pg.bg}"/>`;
   if(pg.bgPat==='dots'){defs+=`<pattern id="bgdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="rgba(29,26,47,.18)"/></pattern>`;body+=`<rect width="${W}" height="${H}" fill="url(#bgdots)"/>`;}
   pg.panels.forEach((pn,i)=>{const d=polyD(pn.pts);defs+=`<clipPath id="cp${i}"><path d="${d}"/></clipPath>`;
@@ -648,7 +666,8 @@ function balloonSVG(el){const pr=shapeParts(el),ps=[pr.body,pr.tail,...pr.extra]
   return `<svg class="shape" width="${el.w}" height="${el.h}" overflow="visible"${el.shadow?' style="filter:drop-shadow(5px 5px 0 rgba(0,0,0,.3))"':''}>`+
     (el.sw>0?`<g fill="${el.fill}" stroke="${el.stroke}" stroke-width="${el.sw*2}" stroke-linejoin="round"${ds}>${ps.map(d=>`<path d="${d}"/>`).join('')}</g>`:'')+
     `<g fill="${el.fill}">${ps.map(d=>`<path d="${d}"/>`).join('')}</g></svg>`;}
-function elInner(el){if(el.type==='sticker'&&el.stk)return stickerSVG(el.stk,`class="shape" width="${el.w}" height="${el.h}" preserveAspectRatio="none"${el.shadow?' style="filter:drop-shadow(4px 4px 0 rgba(0,0,0,.25))"':''}`);
+function elInner(el){if(el.type==='doll')return '';
+  if(el.type==='sticker'&&el.stk)return stickerSVG(el.stk,`class="shape" width="${el.w}" height="${el.h}" preserveAspectRatio="none"${el.shadow?' style="filter:drop-shadow(4px 4px 0 rgba(0,0,0,.25))"':''}`);
   if(el.type==='sfx'||el.type==='sticker')return letterSVG(el);
   if(el.type==='shape')return shapeSVG(el);
   if(el.type==='image'){const a=asset(el.src);return a.url?`<img src="${a.url}" alt="" draggable="false">`:'';}
@@ -659,8 +678,8 @@ function elDiv(el){const sel=el.id===selId&&canSel();let hd='';
     `<i class="hd rot" data-h="rot" style="left:${el.w/2}px;top:0" title="Drehen"></i><i class="hd del" data-h="del" style="left:${el.w}px;top:0" title="Löschen">×</i>`;
     if(el.tail&&BALLOONS.includes(el.type))hd+=`<i class="hd tail" data-h="tail" style="left:${fx(el.w/2+el.tail.x)}px;top:${fx(el.h/2+el.tail.y)}px" title="Zeiger verschieben"></i>`;}
   return `<div class="el t-${el.type}${sel?' sel':''}${el.id===editingId?' editing':''}" data-id="${el.id}" style="left:${fx(el.x)}px;top:${fx(el.y)}px;width:${fx(el.w)}px;height:${fx(el.h)}px;transform:rotate(${el.rot||0}deg);opacity:${el.opacity??1}">${elInner(el)}${hd}</div>`;}
-function renderEls(){if(!comic)return;elsEl.innerHTML=page().elements.map(elDiv).join('');}
-function updateEl(el){if(el.id===editingId)return;const d=elsEl.querySelector(`[data-id="${el.id}"]`);if(d)d.outerHTML=elDiv(el);else renderEls();}
+function renderEls(){if(!comic)return;elsEl.innerHTML=page().elements.map(elDiv).join('');renderDolls();}
+function updateEl(el){if(el.id===editingId)return;if(el.type==='doll')renderDolls();const d=elsEl.querySelector(`[data-id="${el.id}"]`);if(d)d.outerHTML=elDiv(el);else renderEls();}
 function setScale(){const st=$('#stage');const fit=Math.min((st.clientWidth-70)/W,(st.clientHeight-70)/H);scale=Math.max(.1,fit*zoom);
   const wrap=$('#pageWrap'),pg=$('#page');wrap.style.width=W*scale+'px';wrap.style.height=H*scale+'px';pg.style.transform=`scale(${scale})`;pg.style.setProperty('--u',(1/scale)+'px');
   $('#zoomVal').textContent=Math.round(zoom*100)+'%';renderOver();renderCrop();}
@@ -745,7 +764,7 @@ function dragLoop(e,move,up){const id=e.pointerId;try{pageEl.setPointerCapture(i
 pageEl.addEventListener('pointerdown',e=>{if(!comic||(e.pointerType==='mouse'&&e.button!==0))return;const p=pagePt(e);const pn=panelAt(p);if(pn>=0)lastPanel=pn;
   if(isDraw())return dt.tool==='select'?selDown(e,p):startDraw(e,p);if(tab==='seiten')return panelDown(e,p);if(isText())return elDown(e,p);});
 pageEl.addEventListener('dblclick',e=>{if(tab==='seiten'&&cropIdx<0){const idx=panelAt(pagePt(e));const pn=page().panels[idx];if(!pn)return;selPanel=idx;if(pn.img)enterCrop(idx);else pickFile('image/*',f=>setPanelPhoto(idx,f));return;}
-  if(!canSel())return;const d=e.target.closest('.el');if(!d)return;const el=findEl(d.dataset.id);if(el&&editingId!==el.id)startEditing(el);});
+  if(!canSel())return;const d=e.target.closest('.el');const el=d?findEl(d.dataset.id):elementAt(pagePt(e));if(!el)return;if(el.type==='doll'){openDollEditor(el);return;}if(el&&editingId!==el.id)startEditing(el);});
 function elDown(e,p){const t=e.target;if(editingId&&t.closest('.el.editing'))return;if(editingId)stopEditing();
   const dv=t.closest('.el'),hd=t.closest('[data-h]');if(!dv){if(selId){selId=null;renderEls();renderPanel();}return;}
   e.preventDefault();const el=findEl(dv.dataset.id);if(!el)return;const wasSel=selId===el.id;selectEl(el.id);
@@ -754,9 +773,9 @@ function elDown(e,p){const t=e.target;if(editingId&&t.closest('.el.editing'))ret
   let pushed=false;const push=()=>{if(!pushed){pushState();pushed=true;}};
   const ox=el.x,oy=el.y,asp=el.w/el.h,p0=p;let moved=false;
   dragLoop(e,(ev,q)=>{const dx=q[0]-p0[0],dy=q[1]-p0[1];if(!moved&&Math.hypot(dx,dy)<3)return;moved=true;push();
-    if(kind==='move'){el.x=ox+dx;el.y=oy+dy;const d=elsEl.querySelector(`[data-id="${el.id}"]`);if(d){d.style.left=el.x+'px';d.style.top=el.y+'px';}return;}
+    if(kind==='move'){el.x=ox+dx;el.y=oy+dy;const d=elsEl.querySelector(`[data-id="${el.id}"]`);if(d){d.style.left=el.x+'px';d.style.top=el.y+'px';}if(el.type==='doll'){const dd=dollsEl.querySelector(`[data-did="${el.id}"]`);if(dd){dd.style.left=el.x+'px';dd.style.top=el.y+'px';}}return;}
     const cx=el.x+el.w/2,cy=el.y+el.h/2,l=toLocal(el,q);
-    if(kind==='rs'){let w=Math.max(el.type==='shape'?12:30,Math.abs(l[0])*2),h=Math.max(el.type==='shape'?12:24,Math.abs(l[1])*2);if(el.type==='image'||el.type==='sticker'){const s=Math.max(w/asp,h);h=s;w=s*asp;}
+    if(kind==='rs'){let w=Math.max(el.type==='shape'?12:30,Math.abs(l[0])*2),h=Math.max(el.type==='shape'?12:24,Math.abs(l[1])*2);if(el.type==='image'||el.type==='sticker'||el.type==='doll'){const s=Math.max(w/asp,h);h=s;w=s*asp;}
       if(el.p1){const sx=w/el.w,sy=h/el.h;el.p1=[el.p1[0]*sx,el.p1[1]*sy];el.p2=[el.p2[0]*sx,el.p2[1]*sy];}el.w=w;el.h=h;el.x=cx-w/2;el.y=cy-h/2;}
     else if(kind==='rot'){let a=Math.atan2(q[1]-cy,q[0]-cx)*180/Math.PI+90;if(a>180)a-=360;for(const s of[-180,-90,0,90,180])if(Math.abs(a-s)<5)a=s;el.rot=Math.round(a);}
     else if(kind==='tail'){el.tail={x:l[0],y:l[1]};}
@@ -952,11 +971,12 @@ async function renderPageCanvas(pg,sc,o={}){o={...printOpt,els:true,...o};const 
     if(pn.img&&o.images){try{const url=await asset(pn.img.src,pn.img.f||'none').p;const im=await getImg(url),r=imgRect(pn);x.drawImage(im,r.x,r.y,r.w,r.h);}catch(e){console.error(e);}}
     if(pn.pat&&pn.pat!=='none'&&pn.pat!=='gradient'){x.fillStyle=pn.patColor;x.fill(new Path2D(patternD(pn,pn.pat,i+1)));}
     x.restore();}
+  if(!o.blank&&o.sketch&&comic.layerVis.sketch)for(const el of pg.elements)if(el.type==='doll')await drawDollCanvas(x,el);
   if(!o.blank)for(const k of['color','ink','sketch']){if(!o[k]||!comic.layerVis[k])continue;let src=null;
     if(pg.id===canvasPageId)src=layers[k];else if(pg.layers[k]){try{src=await getImg(pg.layers[k]);}catch(e){}}
     if(src){x.globalAlpha=comic.layerOp[k];x.drawImage(src,0,0,W,H);x.globalAlpha=1;}}
   if(pg.borderW>0){x.strokeStyle=pg.borderColor;x.lineWidth=pg.borderW;for(const pn of pg.panels)x.stroke(new Path2D(polyD(pn.pts)));}
-  if(o.els&&!o.blank)for(const el of pg.elements)await drawElCanvas(x,el,o,sc);
+  if(o.els&&!o.blank)for(const el of pg.elements)if(el.type!=='doll')await drawElCanvas(x,el,o,sc);
   if(o.pageNum){x.font='600 15px Fredoka';x.fillStyle='#1d1a2f';x.textAlign='center';x.textBaseline='alphabetic';x.fillText(o.pageNum,W/2,H-9);}
   return c;}
 async function printPages(idx,o={}){stopEditing();commitFloat();flushLayers();toast('Druck wird vorbereitet …');const area=$('#printArea');area.innerHTML='';
@@ -971,7 +991,7 @@ async function exportPNG(i){commitFloat();flushLayers();const c=await renderPage
 // ---------- Symbole (schlichte Linien-Icons) ----------
 const IC={
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>',
-  fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+  fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',flip:'<path d="M12 3v18"/><path d="M9 7L4 17h5zM15 7l5 10h-5z"/>',reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/>',doll:'<circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v7M7 9.5l5-1 5 1M9 21l3-7 3 7"/>',save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
   books:'<path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.5l3.8-1 3.2 13.5-3.8 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',
   up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
@@ -1053,6 +1073,11 @@ function panelText(){const easy=comic.mode==='easy',el=selEl();let h=tip(easy?'T
   return h;}
 function elProps(el){const easy=comic.mode==='easy',isB=BALLOONS.includes(el.type),isL=el.type==='sfx',isS=el.type==='sticker',isI=el.type==='image';
   let h=`<div class="sec sel"><h3>Ausgewählt · ${EL_TYPES[el.type].label}</h3>`;
+  if(el.type==='doll')return h+`<button class="btn pri full" style="margin-top:0;justify-content:center" data-act="dollEdit">${icon('doll',18)}Pose und Figur ändern</button>
+    <div class="lbl">Farbe</div><div class="btnrow" style="margin-top:0">${Object.entries(DOLL_LOOKS).map(([k,l])=>`<button class="btn sm${k===el.doll.look?' on':''}" data-act="dollLook" data-arg="${k}"><i class="delook" style="background:${l.b};border-color:${l.s}"></i>${l.n}</button>`).join('')}</div>`+
+    rng_('Deckkraft','data-prop="opacity"',el.opacity??.6,.15,1,.05,v=>Math.round(v*100)+'%')+rng_('Drehen','data-prop="rot"',el.rot||0,-180,180,1,v=>v+'°')+
+    `<div class="btnrow"><button class="btn sm" data-act="dollMirror">${icon('flip',17)}Spiegeln</button><button class="btn sm" data-act="elDup">${icon('copy',17)}Kopie</button><button class="btn sm danger" data-act="elDel">${icon('trash',17)}Löschen</button></div>
+    <p class="hint">Die Puppe liegt <b>unter</b> deiner Zeichnung auf der Skizzen-Ebene. Zeichne mit Bleistift oder Tusche darüber. Beim Drucken bleibt sie weg (ausser «Skizze mitdrucken»). Doppelklick: Pose ändern.</p></div>`;
   if(isS&&el.stk)h+=`<div class="lbl" style="margin-top:0">Sticker wechseln</div><div class="stkset"><button class="btn sm${stkSet==='comic'?' on':''}" data-act="stkSet" data-arg="comic">Comic</button><button class="btn sm${stkSet==='manga'?' on':''}" data-act="stkSet" data-arg="manga">Manga</button></div><div class="stickers">${STICKER_SETS[stkSet].map(x=>`<button class="stk${x.id===el.stk?' on':''}" data-act="elStk" data-arg="${x.id}" title="${x.n}">${stickerSVG(x.id)}</button>`).join('')}</div>`;
   if(!isI&&el.type!=='shape'&&!(isS&&el.stk))h+=`<div class="lbl" style="margin-top:0">${isL?'Dein Wort':'Text'}</div><textarea class="ta" data-prop="text" rows="${isS?1:3}" placeholder="Text …">${esc(el.text)}</textarea>`;
   if(isB)h+=`<div class="lbl">Form</div><div class="grid4">${(easy?EASY_BALLOONS:BALLOONS).map(t=>`<button class="tbtn${t===el.type?' on':''}" data-act="elType" data-arg="${t}">${balloonIcon(t)}<span>${EL_TYPES[t].label}</span></button>`).join('')}</div>`;
@@ -1099,6 +1124,7 @@ function panelDraw(){const easy=comic.mode==='easy',t=dt.tool;const tips={skizze
   else h+=rng_('Dicke','data-dr="size"',dt.size,1,40)+rng_('Deckkraft','data-dr="alpha"',dt.alpha,.1,1,.05,v=>Math.round(v*100)+'%');
   if(!easy&&['rect','ellipse'].includes(t))h+=`<label class="chk"><input type="checkbox" data-drawopt="fill" ${drawOpt.fill?'checked':''}> Form ausfüllen</label>`;
   h+=`<label class="chk"><input type="checkbox" data-drawopt="clip" ${drawOpt.clip?'checked':''}> Im Bildfenster bleiben</label></div>`;
+  if(tab==='skizze'&&!easy)h+=`<div class="sec"><h3>Gliederpuppe</h3><div class="debodies">${Object.entries(DOLL_BODIES).map(([k,b])=>`<button class="debtn" data-act="dollNew" data-arg="${k}" title="${b.n}: ${b.d}">${dollMini({body:k,pose:DOLL_POSES[0].p,yaw:20,pitch:4,look:'holz'},44,64)}<span>${b.n}</span></button>`).join('')}</div><p class="hint">Eine 3D-Puppe wie die Holzpuppen von Zeichnern: in Pose bringen, aufs Blatt legen und den Körper darüber zeichnen.</p></div>`;
   const cols=tab==='skizze'?['#4d7cfe','#7aa6ff','#9a96a8','#ee4266','#1d1a2f','#2ec4b6']:easy?EASY_COLORS:COLORS;
   h+=`<div class="sec"><h3>Farbe</h3>${sw('drColor',dt.color,cols)}</div>`;
   if(!easy)h+=`<div class="sec"><h3>Ebenen</h3>${['sketch','ink','color'].map(k=>`<div class="layer-row${activeLayer===k?' on':''}"><button data-act="layerVis" data-arg="${k}" title="Ein- oder ausblenden">${icon(comic.layerVis[k]?'eye':'eyeoff',18)}</button><b data-act="layer" data-arg="${k}">${LAYER_NAMES[k]}</b><input type="range" data-lop="${k}" min="0.1" max="1" step="0.05" value="${comic.layerOp[k]}" title="Deckkraft"><button data-act="layerClear" data-arg="${k}" title="Ebene leeren">${icon('trash',17)}</button></div>`).join('')}
@@ -1143,6 +1169,14 @@ const ACT={
   layout:a=>{const pg=page();pushState();applyLayout(pg,a);selPanel=-1;
     for(const l of pg.script)if(+l.panel>pg.panels.length)l.panel=pg.panels.length||1;renderAll();touch();},
   goPage:a=>{if(+a!==pi)goPage(+a);},
+  dollNew:a=>{commitFloat();openDollEditor(null,a);},dollEdit:()=>{const el=selEl();if(el&&el.type==='doll')openDollEditor(el);},
+  dollLook:a=>withEl(el=>{el.doll.look=a;}),dollMirror:()=>withEl(el=>{el.doll.pose=dollMirror(el.doll.pose);el.doll.yaw=-(el.doll.yaw||0);}),
+  deBody:a=>{deSnap();DE.d.body=a;DE.sel=null;renderDE();},dePose:a=>{const P=DOLL_POSES.find(p=>p.id===a);if(!P)return;deSnap();DE.d.pose=deepClone(P.p);deDraw();deSyncSliders();},
+  deYaw:a=>{DE.d.yaw=+a;DE.d.pitch=6;deDraw();$$('.deview .btn').forEach(b=>b.classList.toggle('on',b.dataset.arg===a));},
+  deLook:a=>{DE.d.look=a;renderDE();},deMirror:()=>{deSnap();DE.d.pose=dollMirror(DE.d.pose);if(DE.sel)DE.sel=DE.sel[0]==='l'?'r'+DE.sel.slice(1):DE.sel[0]==='r'?'l'+DE.sel.slice(1):DE.sel;$('#deJoint').innerHTML=deJointHTML();deDraw();},
+  deStraight:()=>{deSnap();DE.d.pose={};deDraw();deSyncSliders();},deJointReset:()=>{if(!DE.sel)return;deSnap();delete DE.d.pose[DE.sel];deDraw();deSyncSliders();},
+  deUndo:()=>{if(!DE.hist.length)return;DE.d=DE.hist.pop();const b=DE.d.body;renderDE();},
+  deSave:()=>deSave(),deCancel:()=>{DE=null;closeModal();},
   layoutNew:a=>{if(a==='page')stopEditing&&stopEditing();openLayoutEditor(a);},
   layoutDel:(a,b)=>{const L=myLayoutList(true).find(l=>l.id===a);if(!L)return;
     if(!confirm(`Die eigene Aufteilung «${L.name||'ohne Namen'}» löschen? Seiten, die sie schon verwenden, bleiben, wie sie sind.`))return;
@@ -1213,6 +1247,169 @@ const ACT={
 async function openComicData(d){thumbs.clear();comic=d;await startComic();}
 async function startComic(){setFormat();syncComicLayouts();buildPage();pi=0;selId=null;selPanel=-1;hist.undo=[];hist.redo=[];tab='seiten';layersDirty.clear();
   $('#title').value=comic.title;renderSteps();setTab('seiten');closeModal();await loadLayers();setScale();renderAll();renderPages();touch();}
+
+// ---------- Gliederpuppe (3D-Zeichenpuppe zum Planen von Körperhaltungen) ----------
+// Eigene kleine 3D-Darstellung ohne Bibliothek: Körperteile sind Kugeln und Kapseln,
+// die parallel aufs Blatt projiziert und von hinten nach vorne gezeichnet werden.
+// Masse in Kopfhöhen. Die Figur schaut nach +z, ihre linke Seite liegt bei +x.
+const DOLL_BODIES={
+  holz:{n:'Holzpuppe',d:'Klassisch, 7½ Köpfe',headH:1,headW:.78,neck:.32,neckR:.13,torso:2,pelvisH:.55,shW:1.55,hipW:.72,chestR:.46,chestW:.42,waistR:.34,pelvisR:.4,pelvisW:.3,
+    ua:1.35,fa:1.15,hand:.7,handR:.12,uaR:[.19,.15],faR:[.15,.11],th:1.85,sh:1.75,thR:[.29,.2],shR:[.19,.13],footH:.28,footL:.75,footR:.12},
+  held:{n:'Comic-Held',d:'Kräftig, breite Schultern',headH:.95,headW:.74,neck:.3,neckR:.19,torso:2.15,pelvisH:.55,shW:2.05,hipW:.74,chestR:.6,chestW:.62,waistR:.4,pelvisR:.42,pelvisW:.3,
+    ua:1.4,fa:1.25,hand:.72,handR:.15,uaR:[.27,.2],faR:[.22,.15],th:1.95,sh:1.9,thR:[.34,.24],shR:[.25,.15],footH:.3,footL:.8,footR:.14},
+  heldin:{n:'Comic-Heldin',d:'Sportlich, schmale Taille',headH:.95,headW:.74,neck:.34,neckR:.12,torso:1.95,pelvisH:.58,shW:1.5,hipW:.82,chestR:.44,chestW:.4,waistR:.28,pelvisR:.43,pelvisW:.34,
+    ua:1.35,fa:1.2,hand:.66,handR:.11,uaR:[.16,.12],faR:[.13,.095],th:2.05,sh:2,thR:[.31,.19],shR:[.19,.11],footH:.28,footL:.72,footR:.1},
+  manga:{n:'Manga / Anime',d:'Schlank, lange Beine',headH:1.05,headW:.92,neck:.36,neckR:.1,torso:1.8,pelvisH:.5,shW:1.32,hipW:.62,chestR:.37,chestW:.33,waistR:.27,pelvisR:.34,pelvisW:.27,
+    ua:1.3,fa:1.15,hand:.62,handR:.1,uaR:[.14,.11],faR:[.12,.085],th:2.05,sh:2,thR:[.25,.15],shR:[.16,.1],footH:.26,footL:.68,footR:.09},
+  chibi:{n:'Chibi',d:'Grosser Kopf, 2½ Köpfe',headH:1.3,headW:1.3,neck:.06,neckR:.12,torso:.6,pelvisH:.2,shW:.62,hipW:.32,chestR:.26,chestW:.2,waistR:.24,pelvisR:.24,pelvisW:.12,
+    ua:.4,fa:.32,hand:.22,handR:.09,uaR:[.11,.1],faR:[.1,.09],th:.38,sh:.34,thR:[.15,.13],shR:[.13,.11],footH:.1,footL:.3,footR:.09},
+  kind:{n:'Kind',d:'Kurze Beine, 5 Köpfe',headH:1,headW:.84,neck:.2,neckR:.13,torso:1.25,pelvisH:.38,shW:1.02,hipW:.5,chestR:.36,chestW:.28,waistR:.32,pelvisR:.32,pelvisW:.2,
+    ua:.85,fa:.75,hand:.45,handR:.11,uaR:[.15,.12],faR:[.13,.1],th:1.05,sh:.98,thR:[.22,.16],shR:[.16,.11],footH:.18,footL:.5,footR:.1}
+};
+const DOLL_LOOKS={holz:{n:'Holz',a:'#f6e2bd',b:'#d6a066',s:'#7b5634',l:'#9b7048'},blau:{n:'Skizze blau',a:'#e6eeff',b:'#9fbaf6',s:'#3f6de8',l:'#5d86ef'},grau:{n:'Grau',a:'#f4f3f6',b:'#bdbac8',s:'#5e5a6e',l:'#7d798c'}};
+const DOLL_PARTS={hips:'Becken',spine:'Oberkörper',neck:'Hals',head:'Kopf',lSh:'Linker Oberarm',lEl:'Linker Unterarm',lHa:'Linke Hand',rSh:'Rechter Oberarm',rEl:'Rechter Unterarm',rHa:'Rechte Hand',
+  lHip:'Linker Oberschenkel',lKn:'Linker Unterschenkel',lFo:'Linker Fuss',rHip:'Rechter Oberschenkel',rKn:'Rechter Unterschenkel',rFo:'Rechter Fuss'};
+const DOLL_POSES=[
+  {id:'stehen',n:'Stehen',p:{lSh:[0,0,7],rSh:[0,0,-7],lEl:[-12,0,0],rEl:[-12,0,0]}},
+  {id:'gehen',n:'Gehen',p:{spine:[4,0,0],lHip:[-26,0,2],lKn:[8,0,0],lFo:[-8,0,0],rHip:[18,0,-2],rKn:[28,0,0],rFo:[12,0,0],rSh:[-24,0,-6],rEl:[-22,0,0],lSh:[22,0,6],lEl:[-12,0,0]}},
+  {id:'rennen',n:'Rennen',p:{spine:[20,0,0],neck:[-8,0,0],head:[-14,0,0],lHip:[-62,0,4],lKn:[78,0,0],lFo:[-10,0,0],rHip:[28,0,-4],rKn:[62,0,0],rFo:[25,0,0],rSh:[-55,0,-10],rEl:[-95,0,0],lSh:[48,0,10],lEl:[-80,0,0]}},
+  {id:'springen',n:'Springen',p:{spine:[-6,0,0],head:[-10,0,0],lSh:[-10,0,150],rSh:[-10,0,-150],lEl:[0,0,-10],rEl:[0,0,10],lHip:[-55,0,12],lKn:[95,0,0],rHip:[-15,0,-10],rKn:[75,0,0],lFo:[25,0,0],rFo:[25,0,0]}},
+  {id:'sitzen',n:'Sitzen',p:{spine:[6,0,0],lHip:[-88,0,6],rHip:[-88,0,-6],lKn:[88,0,0],rKn:[88,0,0],lSh:[-38,0,8],rSh:[-38,0,-8],lEl:[-28,0,0],rEl:[-28,0,0]}},
+  {id:'winken',n:'Winken',p:{head:[0,12,-6],lSh:[-12,0,100],lEl:[0,0,100],lHa:[0,0,10],rSh:[0,0,-8],rEl:[-12,0,0],lHip:[0,0,3],rHip:[0,0,-3]}},
+  {id:'zeigen',n:'Zeigen',p:{hips:[0,-15,0],spine:[0,-10,0],head:[0,24,0],rSh:[-88,-30,0],rEl:[-6,0,0],lSh:[0,0,8],lEl:[-14,0,0],lHip:[-8,0,4],rHip:[6,0,-4],rKn:[6,0,0]}},
+  {id:'kaempfen',n:'Kämpfen',p:{hips:[0,32,0],spine:[10,-22,0],head:[0,-18,0],lSh:[-62,0,22],lEl:[-112,0,0],rSh:[-28,0,-28],rEl:[-125,0,0],lHip:[-30,0,16],lKn:[32,0,0],rHip:[22,0,-18],rKn:[34,0,0],lFo:[-8,0,0]}},
+  {id:'fliegen',n:'Fliegen',p:{hips:[78,0,0],head:[-55,0,0],neck:[-15,0,0],rSh:[-172,0,-6],rEl:[0,0,0],lSh:[10,0,14],lEl:[-8,0,0],lHip:[4,0,5],rHip:[-14,0,-3],rKn:[38,0,0],lFo:[40,0,0],rFo:[40,0,0]}},
+  {id:'jubeln',n:'Jubeln',p:{head:[-14,0,0],lSh:[0,0,148],rSh:[0,0,-148],lEl:[0,0,-12],rEl:[0,0,12],lHip:[0,0,9],rHip:[0,0,-9]}}
+];
+const D2R=Math.PI/180;
+const m3=(a,b)=>a.map(r=>[0,1,2].map(j=>r[0]*b[0][j]+r[1]*b[1][j]+r[2]*b[2][j]));
+const m3t=a=>[0,1,2].map(i=>[a[0][i],a[1][i],a[2][i]]);
+const m3v=(a,v)=>[a[0][0]*v[0]+a[0][1]*v[1]+a[0][2]*v[2],a[1][0]*v[0]+a[1][1]*v[1]+a[1][2]*v[2],a[2][0]*v[0]+a[2][1]*v[1]+a[2][2]*v[2]];
+const rX=t=>{const c=Math.cos(t),s=Math.sin(t);return[[1,0,0],[0,c,-s],[0,s,c]];},rY=t=>{const c=Math.cos(t),s=Math.sin(t);return[[c,0,s],[0,1,0],[-s,0,c]];},rZ=t=>{const c=Math.cos(t),s=Math.sin(t);return[[c,-s,0],[s,c,0],[0,0,1]];};
+// Gelenkwinkel [x,y,z] in Grad, Reihenfolge R = Ry·Rx·Rz
+const eulerM=e=>m3(rY((e[1]||0)*D2R),m3(rX((e[0]||0)*D2R),rZ((e[2]||0)*D2R)));
+function mEuler(m){const b=Math.asin(Math.max(-1,Math.min(1,-m[1][2])));let a,c;
+  if(Math.abs(m[1][2])<.9999){a=Math.atan2(m[0][2],m[2][2]);c=Math.atan2(m[1][0],m[1][1]);}else{a=Math.atan2(-m[2][0],m[0][0]);c=0;}
+  const r=v=>Math.round(v/D2R*10)/10;return[r(b),r(a),r(c)];}
+function dollJoints(B){const t=B.torso;return[
+  ['hips',null,[0,0,0]],['spine','hips',[0,B.pelvisH,0]],['neck','spine',[0,t,0]],['head','neck',[0,B.neck,0]],
+  ['lSh','spine',[B.shW/2,t*.86,0]],['lEl','lSh',[0,-B.ua,0]],['lHa','lEl',[0,-B.fa,0]],
+  ['rSh','spine',[-B.shW/2,t*.86,0]],['rEl','rSh',[0,-B.ua,0]],['rHa','rEl',[0,-B.fa,0]],
+  ['lHip','hips',[B.hipW/2,-B.pelvisH*.12,0]],['lKn','lHip',[0,-B.th,0]],['lFo','lKn',[0,-B.sh,0]],
+  ['rHip','hips',[-B.hipW/2,-B.pelvisH*.12,0]],['rKn','rHip',[0,-B.th,0]],['rFo','rKn',[0,-B.sh,0]]];}
+const dollLeg=B=>B.pelvisH*.12+B.th+B.sh+B.footH;
+const dollHeight=B=>dollLeg(B)+B.pelvisH+B.torso+B.neck+B.headH;
+// Weltlage aller Gelenke
+function dollPose(d){const B=DOLL_BODIES[d.body]||DOLL_BODIES.holz,P={},M={};
+  for(const[j,par,off]of dollJoints(B)){const R=eulerM((d.pose||{})[j]||[0,0,0]);
+    if(!par){P[j]=[0,0,0];M[j]=R;}else{const o=m3v(M[par],off);P[j]=[P[par][0]+o[0],P[par][1]+o[1],P[par][2]+o[2]];M[j]=m3(M[par],R);}}
+  return{B,P,M};}
+const dollView=d=>m3(rX((d.pitch||0)*D2R),rY((d.yaw||0)*D2R));
+// Körperteile als Kugeln/Kapseln in Weltkoordinaten
+function dollPrims(d){const{B,P,M}=dollPose(d),w=(j,v)=>{const o=m3v(M[j],v);return[P[j][0]+o[0],P[j][1]+o[1],P[j][2]+o[2]];},out=[];
+  const cap=(j,a,b,ra,rb,x)=>out.push({k:'c',j,a:w(j,a),b:w(j,b),ra,rb,...x}),sph=(j,c,r)=>out.push({k:'s',j,a:w(j,c),ra:r});
+  cap('hips',[-B.pelvisW,B.pelvisH*.3,0],[B.pelvisW,B.pelvisH*.3,0],B.pelvisR,B.pelvisR);
+  cap('spine',[0,-B.pelvisH*.1,0],[0,B.torso*.42,0],B.waistR,B.waistR*1.08,{line:'chest'});
+  cap('spine',[-B.chestW,B.torso*.68,0],[B.chestW,B.torso*.68,0],B.chestR,B.chestR);
+  cap('neck',[0,-B.torso*.05,0],[0,B.neck+B.headH*.18,0],B.neckR,B.neckR*.92);
+  cap('head',[0,B.headH*.3,B.headW*.04],[0,B.headH*.58,-B.headW*.03],B.headW*.4,B.headW*.5,{face:1});
+  for(const s of['l','r']){
+    sph(s+'Sh',[0,0,0],B.uaR[0]*1.08);cap(s+'Sh',[0,0,0],[0,-B.ua,0],B.uaR[0],B.uaR[1]);
+    sph(s+'El',[0,0,0],B.uaR[1]*1.02);cap(s+'El',[0,0,0],[0,-B.fa,0],B.faR[0],B.faR[1]);
+    sph(s+'Ha',[0,0,0],B.faR[1]*1.05);cap(s+'Ha',[0,-B.hand*.22,B.hand*.02],[0,-B.hand*.78,B.hand*.06],B.handR*1.15,B.handR);
+cap(s+'Hip',[0,0,0],[0,-B.th,0],B.thR[0],B.thR[1]);
+    sph(s+'Kn',[0,0,0],B.thR[1]*1.02);cap(s+'Kn',[0,0,0],[0,-B.sh,0],B.shR[0],B.shR[1]);
+    sph(s+'Fo',[0,0,0],B.shR[1]*1.08);cap(s+'Fo',[0,-B.footH*.55,-B.footL*.12],[0,-B.footH*.7,B.footL*.85],B.footR*1.15,B.footR*.85);}
+  return{prims:out,B,P,M};}
+const f2=v=>Math.round(v*10)/10;
+function capD(a,b,ra,rb){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+  if(L<=Math.abs(ra-rb)+.01){const[c,r]=ra>=rb?[a,ra]:[b,rb];return`M${f2(c[0]-r)} ${f2(c[1])}a${f2(r)} ${f2(r)} 0 1 0 ${f2(2*r)} 0a${f2(r)} ${f2(r)} 0 1 0 ${f2(-2*r)} 0Z`;}
+  const ph=Math.atan2(dy,dx),al=Math.acos((ra-rb)/L),pt=(c,r,t)=>`${f2(c[0]+r*Math.cos(t))} ${f2(c[1]+r*Math.sin(t))}`;
+  return`M${pt(a,ra,ph+al)}A${f2(ra)} ${f2(ra)} 0 ${2*Math.PI-2*al>Math.PI?1:0} 1 ${pt(a,ra,ph-al)}L${pt(b,rb,ph-al)}A${f2(rb)} ${f2(rb)} 0 ${2*al>Math.PI?1:0} 1 ${pt(b,rb,ph+al)}Z`;}
+const sphD=(c,r)=>`M${f2(c[0]-r)} ${f2(c[1])}a${f2(r)} ${f2(r)} 0 1 0 ${f2(2*r)} 0a${f2(r)} ${f2(r)} 0 1 0 ${f2(-2*r)} 0Z`;
+// Projektion und Zeichnung. S = Pixel pro Kopfhöhe. Gibt SVG-Inhalt, Trefferflächen und Ausdehnung zurück.
+function dollRender(d,S,o={}){const{prims,B,M}=dollPrims(d),V=dollView(d),L=DOLL_LOOKS[d.look]||DOLL_LOOKS.holz,fl=d.flip?-1:1;
+  const pr=p=>{const q=m3v(V,p);return[fl*q[0]*S,-q[1]*S,q[2]];};const gid='dg-'+(d.look||'holz');
+  const items=prims.map(p=>{const a=pr(p.a),b=p.k==='c'?pr(p.b):a;return{...p,A:a,Bp:b,z:(a[2]+b[2])/2,RA:p.ra*S,RB:(p.rb||p.ra)*S};}).sort((x,y)=>x.z-y.z);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const lw=Math.max(.8,S*.028);let s='';
+  // Hilfslinien (Gesichtsmitte und Augenlinie, Brustmitte) nur auf der sichtbaren Seite
+  const curve=(pts)=>{let out='',run=[];for(const q of pts){if(q[2]>0)run.push(q);else{if(run.length>1)out+=`M${run.map(r=>f2(r[0])+' '+f2(r[1])).join('L')}`;run=[];}}if(run.length>1)out+=`M${run.map(r=>f2(r[0])+' '+f2(r[1])).join('L')}`;return out;};
+  for(const it of items){const dd=it.k==='c'?capD(it.A,it.Bp,it.RA,it.RB):sphD(it.A,it.RA);const hl=o.sel&&o.sel===it.j;
+    s+=`<path d="${dd}" fill="url(#${gid})" stroke="${hl?'#e2373f':L.s}" stroke-width="${f2(hl?lw*2.2:lw)}" stroke-linejoin="round"${o.hit?` data-j="${it.j}"`:''}/>`;
+    for(const q of[it.A,it.Bp]){const r=Math.max(it.RA,it.RB);x0=Math.min(x0,q[0]-r);y0=Math.min(y0,q[1]-r);x1=Math.max(x1,q[0]+r);y1=Math.max(y1,q[1]+r);}
+    if(it.face||it.line==='chest'){const Mj=M[it.j],c=it.face?[0,B.headH*.55,0]:null,P0=dollPose(d).P[it.j];
+      const wp=v=>{const o2=m3v(Mj,v),wv=[P0[0]+o2[0],P0[1]+o2[1],P0[2]+o2[2]],q=m3v(V,wv),n=m3v(V,m3v(Mj,it.face?[v[0]-c[0],v[1]-c[1],v[2]-c[2]]:[v[0],0,v[2]]));return[fl*q[0]*S,-q[1]*S,n[2]];};
+      let g='';
+      if(it.face){const R=B.headW*.5;const mer=[],eye=[];for(let k=-14;k<=14;k++){const t=k/14*1.45;mer.push(wp([0,c[1]+R*Math.sin(t)*1.02,R*Math.cos(t)]));eye.push(wp([R*Math.sin(t),c[1]-R*.12,R*Math.cos(t)]));}g=curve(mer)+curve(eye);}
+      else{const pts=[];for(let k=0;k<=10;k++){const y=-B.pelvisH*.05+k/10*B.torso*.86,r=k<6?B.waistR*(1+.08*k/6):B.chestR;pts.push(wp([0,y,r*.98]));}g=curve(pts);}
+      if(g)s+=`<path d="${g}" fill="none" stroke="${L.l}" stroke-width="${f2(lw*.8)}" stroke-linecap="round" pointer-events="none"/>`;}}
+  const defs=`<defs><radialGradient id="${gid}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${L.a}"/><stop offset="1" stop-color="${L.b}"/></radialGradient></defs>`;
+  return{svg:defs+s,box:[x0,y0,x1-x0,y1-y0],items};}
+// Fertiges SVG für die Seite (Seitenverhältnis aus der Ausdehnung)
+function dollSVG(d,attrs=''){const r=dollRender(d,60),p=6,b=[r.box[0]-p,r.box[1]-p,r.box[2]+2*p,r.box[3]+2*p];
+  return{svg:`<svg viewBox="${b.map(f2).join(' ')}" ${attrs}>${r.svg}</svg>`,w:b[2],h:b[3]};}
+function dollMirror(pose){const o={},sw=j=>j[0]==='l'?'r'+j.slice(1):j[0]==='r'?'l'+j.slice(1):j;
+  for(const[j,e]of Object.entries(pose||{}))o[sw(j)]=[e[0],-e[1],-e[2]];return o;}
+
+// ---------- Gliederpuppe: Editor ----------
+let DE=null;
+const dollDefault=body=>({body:body||'holz',pose:deepClone(DOLL_POSES[0].p),yaw:25,pitch:6,look:'holz'});
+function openDollEditor(el,body){const d=el?deepClone(el.doll):dollDefault(body);DE={elId:el?el.id:null,d,sel:null,hist:[]};renderDE();}
+function deSnap(){DE.hist.push(deepClone(DE.d));if(DE.hist.length>60)DE.hist.shift();const b=$('[data-act=deUndo]');if(b)b.disabled=false;}
+function deFrame(){const B=DOLL_BODIES[DE.d.body],S=60,Ht=dollHeight(B),cy=-(Ht/2-dollLeg(B))*S,w=Ht*S*1.25,h=Ht*S*1.3;return{S,vb:[-w/2,cy-h/2,w,h]};}
+function dollMini(d,w,h){return dollSVG(d,`width="${w}" height="${h}" aria-hidden="true"`).svg;}
+function renderDE(){const m=$('#modal'),d=DE.d,B=DOLL_BODIES[d.body],{vb}=deFrame();m.classList.remove('hidden');
+  m.innerHTML=`<div class="card de-card"><button class="x" data-act="deCancel" title="Abbrechen">${icon('x',18)}</button>
+  <h2 style="margin:0">Gliederpuppe</h2>
+  <div class="de"><div class="destage"><svg id="deSvg" viewBox="${vb.map(f2).join(' ')}"></svg>
+    <div class="deview"><span>Ansicht</span>${[[0,'Vorne'],[25,'Schräg'],[90,'Seite'],[180,'Hinten']].map(([y,n])=>`<button class="btn sm${Math.round(d.yaw)===y?' on':''}" data-act="deYaw" data-arg="${y}">${n}</button>`).join('')}</div></div>
+  <div class="deside"><div class="descroll">
+    ${tip('<b>Körperteil anklicken und ziehen</b>, um es um sein Gelenk zu drehen. Den <b>Hintergrund ziehen</b>, um die Puppe von allen Seiten anzuschauen.')}
+    <div class="lbl" style="margin-top:4px">Figur</div><div class="debodies">${Object.entries(DOLL_BODIES).map(([k,b])=>`<button class="debtn${k===d.body?' on':''}" data-act="deBody" data-arg="${k}" title="${b.n}: ${b.d}">${dollMini({body:k,pose:DOLL_POSES[0].p,yaw:20,pitch:4,look:d.look},34,48)}<span>${b.n}</span></button>`).join('')}</div>
+    <div class="lbl">Pose</div><div class="deposes">${DOLL_POSES.map(p=>`<button class="debtn" data-act="dePose" data-arg="${p.id}" title="${p.n}">${dollMini({body:d.body,pose:p.p,yaw:25,pitch:4,look:d.look},40,52)}<span>${p.n}</span></button>`).join('')}</div>
+    <div id="deJoint">${deJointHTML()}</div>
+    <div class="btnrow"><button class="btn sm" data-act="deUndo"${DE.hist.length?'':' disabled'}>${icon('undo',16)}Rückgängig</button><button class="btn sm" data-act="deMirror">${icon('flip',16)}Spiegeln</button><button class="btn sm" data-act="deStraight">${icon('reset',16)}Gerade hinstellen</button></div>
+    <div class="lbl">Farbe</div><div class="btnrow" style="margin-top:0">${Object.entries(DOLL_LOOKS).map(([k,l])=>`<button class="btn sm${k===d.look?' on':''}" data-act="deLook" data-arg="${k}"><i class="delook" style="background:${l.b};border-color:${l.s}"></i>${l.n}</button>`).join('')}</div></div>
+    <div class="defoot"><button class="btn" data-act="deCancel">Abbrechen</button><button class="btn pri big" data-act="deSave">${icon('check',18)}${DE.elId?'Übernehmen':'Aufs Blatt legen'}</button></div>
+  </div></div></div>`;
+  deDraw();deBind();}
+function deJointHTML(){const j=DE.sel;if(!j)return`<p class="hint">Tipp: Klicke einen Körperteil an. Dann kannst du ihn hier auch ganz genau drehen.</p>`;
+  const e=(DE.d.pose||{})[j]||[0,0,0];
+  return`<div class="lbl">${DOLL_PARTS[j]}</div>`+[[0,'Vor / zurück'],[2,'Zur Seite'],[1,'Drehen']].map(([k,n])=>rng_(n,`data-dej="${k}"`,Math.round(e[k]||0),-180,180,1,v=>v+'°')).join('')+
+    `<button class="btn sm" data-act="deJointReset">${icon('reset',16)}Dieses Gelenk gerade</button>`;}
+function deDraw(){const svg=$('#deSvg');if(!svg)return;const{S}=deFrame(),r=dollRender(DE.d,S,{hit:true,sel:DE.sel});let piv='';
+  if(DE.sel){const{P}=dollPose(DE.d),q=m3v(dollView(DE.d),P[DE.sel]);piv=`<circle cx="${f2(q[0]*S)}" cy="${f2(-q[1]*S)}" r="7" fill="#e2373f" stroke="#fff" stroke-width="2.5" pointer-events="none"/>`;}
+  svg.innerHTML=r.svg+piv;}
+function deSvgPt(e){const svg=$('#deSvg'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y];}
+function deSyncSliders(){const e=(DE.d.pose||{})[DE.sel]||[0,0,0];$$('#deJoint input[data-dej]').forEach(i=>{const v=Math.round(e[+i.dataset.dej]||0);i.value=v;const o=i.parentElement.querySelector('output');if(o)o.textContent=v+'°';});}
+function deRotate(j,ang){const d=DE.d,{M}=dollPose(d),V=dollView(d),Rw=m3(m3t(V),m3(rZ(ang),V)),Wn=m3(Rw,M[j]);
+  const par=(dollJoints(DOLL_BODIES[d.body]).find(x=>x[0]===j)||[])[1],loc=par?m3(m3t(M[par]),Wn):Wn;d.pose=d.pose||{};d.pose[j]=mEuler(loc);}
+function deBind(){const svg=$('#deSvg');if(!svg)return;
+  svg.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();svg.setPointerCapture(e.pointerId);const t=e.target.closest('[data-j]');const p0=deSvgPt(e);
+    if(t){const j=t.dataset.j;if(DE.sel!==j){DE.sel=j;$('#deJoint').innerHTML=deJointHTML();}deSnap();
+      const{S}=deFrame();let last=p0,moved=false;
+      const mv=ev=>{const p=deSvgPt(ev),{P}=dollPose(DE.d),q=m3v(dollView(DE.d),P[j]),c=[q[0]*S,-q[1]*S];
+        const a0=Math.atan2(last[1]-c[1],last[0]-c[0]),a1=Math.atan2(p[1]-c[1],p[0]-c[0]);let da=a1-a0;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;
+        if(Math.hypot(p[0]-c[0],p[1]-c[1])>8){deRotate(j,-da);moved=true;}last=p;deDraw();deSyncSliders();};
+      const up=()=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);if(!moved)DE.hist.pop();deDraw();};
+      svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);deDraw();return;}
+    if(DE.sel){DE.sel=null;$('#deJoint').innerHTML=deJointHTML();}
+    const y0=DE.d.yaw,x0=DE.d.pitch,c0=[e.clientX,e.clientY];
+    const mv=ev=>{DE.d.yaw=((y0+(ev.clientX-c0[0])*.5)%360+540)%360-180;DE.d.pitch=clamp(x0+(ev.clientY-c0[1])*.35,-80,80);deDraw();};
+    const up=()=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);$$('.deview .btn').forEach(b=>b.classList.toggle('on',+b.dataset.arg===Math.round(DE.d.yaw)));};
+    svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);deDraw();});}
+function deSave(){const d=deepClone(DE.d),s=dollSVG(d);let el=DE.elId?findEl(DE.elId):null;pushState();
+  if(el){const k=el.h/el.svgH||1,cx=el.x+el.w/2,cy=el.y+el.h/2;Object.assign(el,{doll:d,svgH:s.h,w:s.w*k,h:s.h*k});el.x=cx-el.w/2;el.y=cy-el.h/2;}
+  else{const pn=page().panels[lastPanel],b=pn?bbox(pn.pts):{x:W*.3,y:H*.25,w:W*.4,h:H*.5},h=clamp(b.h*.85,120,H*.8),w=s.w*h/s.h;
+    el={id:uid(),type:'doll',doll:d,svgH:s.h,w,h,x:b.x+b.w/2-w/2,y:b.y+b.h/2-h/2,rot:0,opacity:.6};page().elements.push(el);}
+  DE=null;closeModal();if(tab!=='skizze'&&comic.mode==='pro')setTab('skizze');if(dt.tool!=='select'){dt.tool='select';modeClass();}selId=el.id;renderEls();renderPanel();touch();
+  toast('Die Puppe liegt auf der Skizzen-Ebene. Sie wird nicht mitgedruckt.');}
+// ---------- Gliederpuppe auf der Seite (liegt unter den Zeichen-Ebenen) ----------
+function renderDolls(){if(!dollsEl||!comic)return;dollsEl.style.display=comic.layerVis.sketch?'':'none';
+  dollsEl.innerHTML=page().elements.filter(e=>e.type==='doll').map(el=>`<div data-did="${el.id}" style="left:${fx(el.x)}px;top:${fx(el.y)}px;width:${fx(el.w)}px;height:${fx(el.h)}px;transform:rotate(${el.rot||0}deg);opacity:${el.opacity??.6}">${dollSVG(el.doll,'width="100%" height="100%" preserveAspectRatio="none"').svg}</div>`).join('');}
+const dollURL=el=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dollSVG(el.doll,`xmlns="http://www.w3.org/2000/svg" width="${Math.round(el.w*2)}" height="${Math.round(el.h*2)}" preserveAspectRatio="none"`).svg);
+async function drawDollCanvas(x,el){x.save();x.translate(el.x+el.w/2,el.y+el.h/2);x.rotate((el.rot||0)*Math.PI/180);x.globalAlpha=el.opacity??.6;
+  try{x.drawImage(await getImg(dollURL(el)),-el.w/2,-el.h/2,el.w,el.h);}catch(e){console.error(e);}x.restore();}
 
 // ---------- Werkzeug: eigene Seitenaufteilung ----------
 // Die Seite wird wie mit einer Schere zerschnitten. Gespeichert werden Bruchteile (0..1) des Inhaltsbereichs,
@@ -1286,6 +1483,7 @@ function leSave(){const nm=($('#leName')||{}).value||'';const list=userLayouts()
 // ---------- Globale Ereignisse ----------
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.closest('#page'))return;if(b.tagName==='INPUT')return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.arg,b,e);}});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!comic)return;
+  if(d.dej!==undefined&&DE&&DE.sel){if(!DE.sliding){deSnap();DE.sliding=true;setTimeout(()=>{if(DE)DE.sliding=false;},700);}const e3=(DE.d.pose[DE.sel]||[0,0,0]).slice();e3[+d.dej]=+t.value;DE.d.pose[DE.sel]=e3;const o=t.parentElement.querySelector('output');if(o)o.textContent=t.value+'°';deDraw();return;}
   const val=t.type==='range'?+t.value:t.value;const out=t.parentElement&&t.parentElement.querySelector('output');
   if(d.prop){const el=selEl();if(!el)return;pushStateSoft();el[d.prop]=val;if(d.prop==='text'){syncScriptFromEl(el);fitBalloon(el);}if(d.prop==='size')fitBalloon(el);updateEl(el);touch();
     if(out){const fmt={opacity:v=>Math.round(v*100)+'%',rot:v=>v+'°',tailCurve:v=>Math.round(v*100)}[d.prop];out.textContent=fmt?fmt(val):val;}}
@@ -1363,6 +1561,7 @@ $('#stage').addEventListener('contextmenu',e=>{if(!comic)return;e.preventDefault
   else{const el=inPage&&elementAt(p);
     if(el){if(canSel()&&selId!==el.id){selId=el.id;renderEls();renderPanel();}const isB=BALLOONS.includes(el.type);
       items.push({title:el.type==='shape'?TOOLS[el.kind].n:EL_TYPES[el.type].label});
+      if(el.type==='doll')items.push({t:'Pose und Figur ändern',ic:'doll',f:()=>openDollEditor(el)},{t:'Spiegeln',ic:'flip',f:()=>{selId=el.id;ACT.dollMirror();}});
       if(isB)items.push({t:'Text schreiben',ic:'pencil',k:'Enter',f:()=>{if(!isText())setTab('text');selId=el.id;renderEls();renderPanel();startEditing(el);}});
       if(el.type==='sticker'&&el.stk)items.push({t:'Sticker wechseln',ic:'pencil',f:()=>{const g=STICKER_SETS.manga.some(x=>x.id===el.stk)?'manga':'comic';stkSet=g;showElProps(el);}});
       else if(el.type==='sfx'||el.type==='sticker')items.push({t:el.type==='sfx'?'Wort ändern':'Sticker ändern',ic:'pencil',f:()=>{showElProps(el);const ta=$('#panel textarea[data-prop="text"]');if(ta){ta.focus();ta.select();}}});
@@ -1445,6 +1644,16 @@ const HELP=[
  ['.pgfoot [data-act=dupPage]','Seite kopieren','Macht eine Kopie dieser Seite gleich dahinter.'],['.pgfoot [data-act=delPage]','Seite löschen','Löscht diese Seite (mit Rückfrage).'],
  ['.pg','Seite','Klicken öffnet diese Seite.'],['[data-act=addPage]','Neue Seite','Fügt nach der aktuellen Seite eine neue Seite mit derselben Aufteilung ein.'],
  ['.layouts [data-act=layout]','Seitenaufteilung','Teilt die Seite in Bildfenster auf. Fotos und Farben bleiben erhalten.'],
+ ['[data-act=dollNew]','Gliederpuppe','Öffnet eine 3D-Zeichenpuppe in dieser Figur. Bringe sie in Pose, lege sie aufs Blatt und zeichne den Körper darüber.'],
+ ['#deSvg','Puppe bewegen','Körperteil anklicken und ziehen: Es dreht sich um sein Gelenk. Hintergrund ziehen: Puppe von allen Seiten anschauen.'],
+ ['[data-act=deBody]','Figur','Andere Körperform: Holzpuppe, Comic-Held, Comic-Heldin, Manga, Chibi oder Kind. Die Pose bleibt.'],
+ ['[data-act=dePose]','Pose','Fertige Haltung als Start. Danach kannst du einzelne Körperteile weiter drehen.'],
+ ['[data-act=deYaw]','Ansicht','Puppe von vorne, schräg, von der Seite oder von hinten zeigen.'],
+ ['[data-dej]','Gelenk genau drehen','Dreht den ausgewählten Körperteil vor und zurück, zur Seite oder um sich selbst.'],
+ ['[data-act=deMirror]','Spiegeln','Tauscht links und rechts.'],
+ ['[data-act=deStraight]','Gerade hinstellen','Alle Gelenke wieder gerade, Arme hängen nach unten.'],
+ ['[data-act=deSave]','Aufs Blatt legen','Legt die Puppe auf die Skizzen-Ebene. Dort kannst du sie verschieben, grösser ziehen und drehen.'],
+ ['[data-act=dollEdit]','Pose und Figur ändern','Öffnet die Puppe wieder im 3D-Fenster.'],
  ['[data-act=layoutNew]','Selber aufteilen','Öffnet die Schere: Zieht Linien durch die Seite und macht so eure eigene Aufteilung. Sie wird als Vorlage gespeichert.'],
  ['[data-act=layoutDel]','Vorlage löschen','Löscht diese eigene Aufteilung aus der Liste. Seiten, die sie schon verwenden, bleiben, wie sie sind.'],
  ['#leSvg','Seite zerschneiden','Mit «Schneiden» eine Linie quer durch ein Bildfenster ziehen. Mit «Fenster löschen» ein Bildfenster anklicken.'],

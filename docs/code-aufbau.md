@@ -21,6 +21,7 @@ Stand: Alpha 0.2 · Code in `src/app.html`, Marken in `brands/`, fertige Datei i
 | Bereich | Inhalt |
 |---|---|
 | Layouts | Seitenaufteilungen als Anteile; `computePanels` rechnet Rand und Abstand ein (auch schräge Fenster) |
+| Gliederpuppe | `DOLL_BODIES` (Masse in Kopfhöhen), `DOLL_POSES`, Gelenkkette `dollJoints`, Winkel pro Gelenk in Grad (`R = Ry·Rx·Rz`). Eigene 3D-Darstellung ohne Bibliothek: Kugeln und Kapseln, Parallelprojektion, von hinten nach vorne gezeichnet (`dollRender`, `dollSVG`). Editor `openDollEditor` (Ziehen dreht um die Blickachse, `deRotate`). Auf der Seite Element `type:"doll"` mit `doll:{body,pose,yaw,pitch,look}`, gezeichnet in `.dolls` unter den Zeichen-Ebenen; im Druck nur mit «Skizze mitdrucken» |
 | Eigene Aufteilungen | Werkzeug «Selber aufteilen» (`openLayoutEditor`, `leCut` mit `clipHalf`). Vorlagen `{id:'my…',name,polys}` in `localStorage` (`alcomic.layouts`) und in `comic.layouts`; `getLayout` sucht in beiden, `syncComicLayouts` übernimmt Vorlagen aus geöffneten Dateien |
 | Sprechblasen-Formen | `shapeParts`: Ellipse, Wolke, Zacken, Funk, Eckig, Kasten + Zeiger |
 | Elemente | `newElement`, Ziehen/Grösse/Drehen/Zeiger in `elDown`; Typen: Blasen, `sfx`, `sticker`, `image`, `shape` |

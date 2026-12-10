@@ -2,6 +2,11 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Dieselbe Liste steht in der App auf der Startseite unter «Was ist neu?».
 
+## Alpha 0.8
+- Neu: Gliederpuppe (Profi, Schritt «Skizze»): eine 3D-Zeichenpuppe wie die Holzpuppen von Zeichnern. Körperteile anklicken und um ihr Gelenk drehen, die Puppe von allen Seiten anschauen, Gelenke auch mit Reglern genau einstellen.
+- Neu: Sechs Figuren für Comic und Manga: Holzpuppe, Comic-Held, Comic-Heldin, Manga/Anime, Chibi und Kind – dazu zehn fertige Posen (Stehen, Gehen, Rennen, Springen, Sitzen, Winken, Zeigen, Kämpfen, Fliegen, Jubeln), Spiegeln und drei Farben.
+- Neu: Die Puppe wird aufs Blatt gelegt und liegt unter der Zeichnung auf der Skizzen-Ebene: verschieben, grösser ziehen, drehen, durchsichtiger machen und darüber zeichnen. Doppelklick öffnet sie wieder. Beim Drucken bleibt sie weg, ausser «Skizze mitdrucken» ist an.
+
 ## Alpha 0.7
 - Neu: «Selber aufteilen» – die Seite wie mit einer Schere selber in Bildfenster zerschneiden: Linie quer durch ein Fenster ziehen (fast gerade Linien rasten waagrecht oder senkrecht ein, schräge gehen auch), Fenster löschen, Rückgängig, Neu beginnen oder bei der Aufteilung der aktuellen Seite weitermachen.
 - Neu: Eigene Aufteilungen werden mit Namen als Vorlage gespeichert und stehen unter «Eigene Aufteilungen» bereit – beim Bearbeiten (Einfach und Profi) und auf der Startseite für neue Comics, im Hoch- und Querformat.

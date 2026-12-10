@@ -26,6 +26,7 @@ Comics werden automatisch im Browser gespeichert. Am Ende der Lektion als Datei 
 - **Drehbuch:** Story-Plan (Wer? Wo? Problem? Ende?) und Zeilen pro Bild, per Ziehen oder «Alles verteilen» auf die Seite.
 - **Sprechblasen:** Sprechen, Denken, Rufen, Flüstern, Eckig, Funk, Erzähler – Zeiger zur Figur, 6 Schriften, wachsen bei langem Text mit. Geräusche und Titel in 3D-Schrift mit **eigenem Wort**, gezeichnete Sticker im Comic- und Manga-Stil, eigene Bilder mit «Hintergrund entfernen».
 - **Zeichnen:** Ebenen Skizze / Linien / Farbe, Bleistift, Filzstift, Tusche, Pinsel, Spray, Radierer, Farbeimer, «Im Bildfenster bleiben». Linie, Rechteck, Kreis und Pfeil bleiben bearbeitbare Objekte.
+- **Gliederpuppe (Profi):** 3D-Zeichenpuppe in sechs Figuren (Holzpuppe, Comic-Held, Comic-Heldin, Manga, Chibi, Kind) mit zehn Posen. Gelenke drehen, von allen Seiten anschauen, aufs Blatt legen und darüber zeichnen. Liegt auf der Skizzen-Ebene und wird nicht mitgedruckt.
 - **Auswählen:** Objekte anklicken und verschieben, vergrössern, drehen, ändern. Rahmen um Gezeichnetes ziehen, um es zu verschieben oder zu skalieren.
 - **Fertig:** Lesemodus, Drucken, PNG-Export, Ausmal-Vorlagen (ohne Farbe, leere Blasen, leere Seite).
 - **Rechtsklick-Menü** überall auf der Seite (Löschen, Kopieren, Einfügen, Foto entfernen …), Entf/Rücktaste zum Löschen
@@ -45,6 +46,7 @@ python3 build.py          # baut dist/<Variante>.html, prüft gleichen Code; Ver
 python3 tests/smoke.py    # Funktionstest (headless Chrome, Playwright)
 python3 tests/menu.py     # Rechtsklick-Menüs, Kopieren/Einfügen, Entf/Rücktaste
 python3 tests/layout.py   # «Selber aufteilen»: schneiden, Vorlage speichern und wiederfinden
+python3 tests/puppe.py    # Gliederpuppe: Pose, aufs Blatt legen, wieder bearbeiten, Druck
 python3 tests/screens.py  # Bildschirmgrössen; mit --bilder neue Bildschirmfotos für docs/bilder
 ```
 Mehr: [docs/code-aufbau.md](docs/code-aufbau.md) · Stand und offene Punkte: [docs/versionen.md](docs/versionen.md) · Veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md)

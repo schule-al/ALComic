@@ -1,6 +1,6 @@
 # ALComic: Versionen und Entwicklungsstand
 
-Stand: 28.11.2026 · aktuelle Version: **Alpha 0.6**
+Stand: 28.11.2026 · aktuelle Version: **Alpha 0.8**
 
 ## Herkunft
 Ersatz für die App «Comic Life» (plasq), die an der Schule nicht mehr verfügbar ist. Erste Version am 28.11.2026 als «Comic-Planer», gleichentags umbenannt in **ALComic** (Schreibweise: grosses A, grosses L, dann «Comic»).
@@ -46,7 +46,7 @@ Comic-Dateien (.alcomic) lassen sich in beiden Varianten öffnen.
 - **Keine Emojis** in App, Doku und Antworten, ausser Nic erlaubt es ausdrücklich (Entscheid 28.11.2026). Nachfragen ist erlaubt; sonst eigene Icons generieren (Hinweis an Nic erlaubt, dass das mehr Ressourcen braucht). Sticker: seit Alpha 0.6 eigene Zeichnungen im Comic- und Manga-Stil (Entscheid 29.11.2026). Der Funktionstest prüft, dass die App-Datei keine Emojis enthält.
 - Arbeitsregeln für Claude stehen zusätzlich in `CLAUDE.md`.
 - Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.3, 0.4 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Changelog, in der App («Was ist neu?») und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
-- Vor dem Hochladen: `python3 build.py`, `python3 tests/smoke.py`, `python3 tests/menu.py`, `python3 tests/layout.py`, `python3 tests/screens.py`.
+- Vor dem Hochladen: `python3 build.py`, `python3 tests/smoke.py`, `python3 tests/menu.py`, `python3 tests/layout.py`, `python3 tests/puppe.py`, `python3 tests/screens.py`.
 - Während der Alpha: nur die AL-Version bauen und testen. Ab Beta beide Varianten.
 - Im gemeinsamen Code keine Markennamen oder Logos fest einbauen (das Build-Skript prüft das). Die AL-Version unterscheidet sich nur durch Name, Logo und Themes.
 - Ab und zu bei Nic nachfragen: Wurde ALComic schon im Unterricht gebraucht? Was fehlt?
