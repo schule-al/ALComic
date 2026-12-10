@@ -1,5 +1,7 @@
 # ALComic
 
+![Titelbild](docs/bilder/titelbild.jpg)
+
 Eine Comic-App für Schulkinder – als Ersatz für «Comic Life». Entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
 Aktuelle Version: **Alpha 0.6** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
