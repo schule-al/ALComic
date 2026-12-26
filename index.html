@@ -36,6 +36,7 @@ figcaption{font-size:15px;color:var(--soft);padding:8px 4px 2px}
 footer{text-align:center;color:var(--soft);font-size:13px;margin-top:40px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr}}
 </style>
+<script src="https://schule-al.github.io/status.js" defer></script>
 </head>
 <body>
 <main>
@@ -43,10 +44,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:40px}
     <img src="docs/bilder/logo.svg" alt="ALComic-Logo">
     <div>
       <h1>ALComic</h1>
-      <p class="lead">Plant, zeichnet und beschriftet euren eigenen Comic – direkt im Browser.</p>
+      <p class="lead">Die Kinder gestalten eigene Comics: Seiten aufteilen, Fotos und Sprechblasen einsetzen oder selber zeichnen. Am Schluss wird gedruckt.</p>
+      <div class="al-status-box" data-app="ALComic"><span class="al-status">Alpha · in Entwicklung</span><span>Wir sind noch dran. Die App wurde noch nicht mit Kindern getestet, Fehler sind möglich.</span></div>
       <div class="btns">
-        <a class="btn pri" href="dist/ALComic.html">▶ App öffnen</a>
-        <a class="btn" href="dist/ALComic.html" download>⬇ Herunterladen</a>
+        <a class="btn pri" href="dist/ALComic.html">App öffnen</a>
+        <a class="btn" href="dist/ALComic.html" download>Herunterladen</a>
       </div>
       <div class="ver" id="ver">Version wird geladen …</div>
     </div>
@@ -75,7 +77,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:40px}
   <footer>Entwickelt am Schulhaus Altstetterstrasse, Zürich</footer>
 </main>
 <script>
-fetch('CHANGELOG.md').then(r=>r.text()).then(t=>{const m=t.match(/^## (.+)$/m);document.getElementById('ver').textContent=m?'Aktuelle Version: '+m[1]:'';}).catch(()=>{document.getElementById('ver').textContent='';});
+fetch('CHANGELOG.md').then(r=>r.text()).then(t=>{const m=t.match(/^## (.+)$/m);document.getElementById('ver').textContent=m?m[1].replace(/^(Alpha|Beta)\s+/,'Version '):'';}).catch(()=>{document.getElementById('ver').textContent='';});
 </script>
 </body>
 </html>
